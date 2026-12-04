@@ -14,7 +14,7 @@ export function WidokWarunek() {
 
   return (
     <div>
-      {zalogowany === true && <p className="text-success">Witaj!</p>}   {/* show or nothing */}
+      {zalogowany && <p className="text-success">Witaj!</p>}   {/* show or nothing */}
       <p>{zalogowany ? 'Jesteś zalogowany' : 'Zaloguj się'}</p>         {/* A or B */}
       <button type="button" className="btn btn-primary" onClick={przelacz}>Przełącz</button>
     </div>
@@ -149,7 +149,7 @@ export function WidokBootstrap() {
 
 //@ VIEW-10 | text from template string with variables + special chars ({' '}, &gt;) | -
 export function WidokTekst() {
-  const tytul = 'Vinci';
+  const tytul = 'Vinci';     // demo values: in your App these are your states (FORM-01, FORM-03)
   const rodzaj = 1;
 
   return (

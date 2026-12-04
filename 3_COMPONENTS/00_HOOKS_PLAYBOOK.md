@@ -125,8 +125,8 @@ const [podsumowanie, setPodsumowanie] = useState('');
 
 function zatwierdz(e) {
   e.preventDefault();                          // no page reload
-  console.log(login + ' ' + haslo);            // the key checks the exact text
-  setPodsumowanie(login + ' ' + haslo);
+  console.log(`${login} ${haslo}`);            // the key checks the exact text
+  setPodsumowanie(`${login} ${haslo}`);
 }
 ...
 {podsumowanie !== '' && <p>{podsumowanie}</p>}
@@ -168,7 +168,7 @@ Never touch `document` here (`document.title`, `getElementById`…): the keys gi
 ### 2b. Every time a value changes
 ```jsx
 useEffect(() => {
-  console.log('Wybrano: ' + rodzaj);
+  console.log(`Wybrano: ${rodzaj}`);
 }, [rodzaj]);
 ```
 

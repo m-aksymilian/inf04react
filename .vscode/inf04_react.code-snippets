@@ -137,7 +137,7 @@
     "body": [
       "// FORM-04 select generated from an array with .map",
       "const miasta = ['Warszawa', 'Kraków', 'Gdańsk', 'Wrocław'];",
-      "const [miasto, setMiasto] = useState(miasta[0]);"
+      "const [wybraneMiasto, setWybraneMiasto] = useState(miasta[0]);"
     ]
   },
   "FORM-04 JSX": {
@@ -152,14 +152,14 @@
       "  <select",
       "    className=\"form-control form-select\"",
       "    id=\"miasto\"",
-      "    value={miasto}",
-      "    onChange={(e) => setMiasto(e.target.value)}",
+      "    value={wybraneMiasto}",
+      "    onChange={(e) => setWybraneMiasto(e.target.value)}",
       "  >",
-      "    {miasta.map((m) => (",
-      "      <option key={m} value={m}>{m}</option>",
+      "    {miasta.map((miasto) => (",
+      "      <option key={miasto} value={miasto}>{miasto}</option>",
       "    ))}",
       "  </select>",
-      "  <p>Wybrano: {miasto}</p>",
+      "  <p>Wybrano: {wybraneMiasto}</p>",
       "</div>"
     ]
   },
@@ -894,7 +894,7 @@
     ],
     "description": "find one element by id / by name – JSX (inside return)",
     "body": [
-      "<p>find: {szukana ? szukana.imie : 'brak'}, findIndex: {indeks}</p>"
+      "<p>find: {szukana !== undefined ? szukana.imie : 'brak'}, findIndex: {indeks}</p>"
     ]
   },
   "LIST-08 logic": {
@@ -1540,7 +1540,7 @@
     "description": "conditional: && (show or nothing) and ternary (A or B) – JSX (inside return)",
     "body": [
       "<div>",
-      "  {zalogowany === true && <p className=\"text-success\">Witaj!</p>}   {/* show or nothing */}",
+      "  {zalogowany && <p className=\"text-success\">Witaj!</p>}   {/* show or nothing */}",
       "  <p>{zalogowany ? 'Jesteś zalogowany' : 'Zaloguj się'}</p>         {/* A or B */}",
       "  <button type=\"button\" className=\"btn btn-primary\" onClick={przelacz}>Przełącz</button>",
       "</div>"
@@ -2292,7 +2292,7 @@
     "description": "number formatting: toFixed, toLocaleString, price in zł (06_js_helpers.jsx)",
     "body": [
       "function formatujCene(kwota) {",
-      "  return kwota.toFixed(2).replace('.', ',') + ' zł';",
+      "  return `\\${kwota.toFixed(2).replace('.', ',')} zł`;",
       "}"
     ]
   },

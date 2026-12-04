@@ -14,4 +14,4 @@ Run: `npm run dev` → `?app=06_notes` · Files: `App.jsx` + `App.css`.
 - [ ] DODAJ appends to the end of the list without mutating the array; the fields are cleared
 
 ## Blocks used
-STATE-05 (add to array), LIST-02 / LIST-03 (render list), FORM-14 (clear after submit).
+STATE-05 (add to array + clear the field), LIST-02 / LIST-03 (render list).

@@ -66,6 +66,7 @@ export function ListaTabela() {
 
 //@ LIST-04 | array of objects -> cards side by side (img + h4 + button) (25.01) | - (images in public/assets)
 export function ListaKarty() {
+  // with "Pobierz" +1 this array becomes state instead: const [zdjecia, setZdjecia] = useState([...]) (STATE-04)
   const zdjecia = [
     { id: 0, alt: 'Mak', filename: 'obraz1.jpg', downloads: 35 },
     { id: 1, alt: 'Bratek', filename: 'obraz2.jpg', downloads: 43 },
@@ -130,7 +131,7 @@ export function ListaFind() {
   const indeks = osoby.findIndex((osoba) => osoba.imie === 'Anna');   // -1 if not found
 
   return (
-    <p>find: {szukana ? szukana.imie : 'brak'}, findIndex: {indeks}</p>
+    <p>find: {szukana !== undefined ? szukana.imie : 'brak'}, findIndex: {indeks}</p>
   );
 }
 

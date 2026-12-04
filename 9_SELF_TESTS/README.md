@@ -1,4 +1,4 @@
-# 9_VIEWER_AND_TESTS – the toolbox's own app and tests (not needed at the exam)
+# 9_SELF_TESTS – the toolbox's own app and tests (not needed at the exam)
 
 | What | Where | Run (from the repo root) |
 |---|---|---|

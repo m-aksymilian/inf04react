@@ -1,4 +1,4 @@
-// Toolbox viewer (NOT exam code). `npm run dev` in the repo root opens it (vite root = 9_VIEWER_AND_TESTS).
+// Toolbox viewer (NOT exam code). `npm run dev` in the repo root opens it (vite root = 9_SELF_TESTS).
 //   /                 -> index: ready apps + searchable list of building blocks
 //   /?app=<folder>    -> runs one ready app exactly like in an exam project (only its own CSS loads)
 //   /?blocks=<file>   -> live demo + copyable code of every block in one 3_COMPONENTS file

@@ -34,7 +34,7 @@ export function DemoPozycje() {
   ];
   return (
     <ul className="list-group">
-      {produkty.map((p) => <Pozycja key={p.id} nazwa={p.nazwa} cena={p.cena} />)}
+      {produkty.map((produkt) => <Pozycja key={produkt.id} nazwa={produkt.nazwa} cena={produkt.cena} />)}
     </ul>
   );
 }

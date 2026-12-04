@@ -82,7 +82,7 @@ export function DemoHaslo() {
 
 //@ JS-06 | number formatting: toFixed, toLocaleString, price in zł | -
 function formatujCene(kwota) {
-  return kwota.toFixed(2).replace('.', ',') + ' zł';
+  return `${kwota.toFixed(2).replace('.', ',')} zł`;
 }
 // --- demo
 export function DemoFormat() {
@@ -109,8 +109,8 @@ function poprawnaLiczba(tekst, min, max) {
 export function DemoPoprawnaLiczba() {
   return (
     <ul>
-      {['5', '0', '3.5', 'abc', '', '10'].map((t) => (
-        <li key={t}>"{t}" (1-10): {String(poprawnaLiczba(t, 1, 10))}</li>
+      {['5', '0', '3.5', 'abc', '', '10'].map((tekst) => (
+        <li key={tekst}>"{tekst}" (1-10): {String(poprawnaLiczba(tekst, 1, 10))}</li>
       ))}
     </ul>
   );
@@ -299,12 +299,18 @@ function silnia(n) {
 }
 // --- demo
 export function DemoMatma() {
+  const pierwsze = [];
+  for (let i = 2; i <= 30; i++) {
+    if (czyPierwsza(i)) {
+      pierwsze.push(i);
+    }
+  }
   return (
     <ul>
       <li>BMI 70 kg / 175 cm: {bmi(70, 175).toFixed(1)}</li>
       <li>15% z 200: {(200 * 15) / 100}</li>
       <li>7 parzysta: {String(7 % 2 === 0)}</li>
-      <li>pierwsze do 30: {Array.from({ length: 30 }, (_, i) => i).filter(czyPierwsza).join(' ')}</li>
+      <li>pierwsze do 30: {pierwsze.join(' ')}</li>
       <li>5! = {silnia(5)}</li>
     </ul>
   );

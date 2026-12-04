@@ -16,6 +16,7 @@ The web (React) part of my INF.04 toolbox (siblings: `C--` console, `inf04-deskt
 | to **start the exam** (folders + a ready React project, offline) | [4_TOOLS](4_TOOLS/README.md) → `nowy-projekt.bat <numer>` (it copies [0_EXAM_TEMPLATE](0_EXAM_TEMPLATE/README.md)) |
 | to **hand in** (web.zip without node_modules, sources outside) | [4_TOOLS](4_TOOLS/README.md) → `spakuj.bat <folder>` |
 | what the grader **always** checks, common mistakes | [Grader checklist](#grader-checklist-from-every-key) and [Pitfalls](#pitfalls) below |
+| **how the code is written** (one component, named functions, if/else, `.map`) | [CODE_STYLE.md](CODE_STYLE.md) |
 
 | Folder | What's inside |
 |---|---|
@@ -24,9 +25,24 @@ The web (React) part of my INF.04 toolbox (siblings: `C--` console, `inf04-deskt
 | [2_PRACTICE](2_PRACTICE/README.md) | 6 practice apps (the mobile/desktop tasks done in React) |
 | [3_COMPONENTS](3_COMPONENTS/README.md) | **the hooks playbook + 85 components**, each split into "logic" (above `return`) and "JSX" (inside `return`) |
 | [4_TOOLS](4_TOOLS/README.md) | start-the-exam and packing scripts, VS Code snippets |
-| [9_VIEWER_AND_TESTS](9_VIEWER_AND_TESTS/README.md) | the viewer app and the toolbox's own tests; ignore at the exam |
+| [9_SELF_TESTS](9_SELF_TESTS/README.md) | the viewer app and the toolbox's own tests; ignore at the exam |
 
 `package.json` and `node_modules` stay in the root because the viewer and `nowy-projekt` use them.
+
+## How names work
+
+Every name says **what** is inside first, so a folder listing reads like a table of contents. The same patterns are used in `C--`, `inf04-desktop` and `inf04-mobile`.
+
+| Where | Pattern | Example | Read it as |
+|---|---|---|---|
+| exam task folder | `<category>_<topic>__<YYYY-MM>_task<N>` | `form_password_manager__2026-06_task1` | a form task, exam session June 2026, task 1 (= INF.04-**01**-**26.06**-SG) |
+| sheet / key in a task folder | `exam_sheet_<YYYY-MM>_task<N>_<SG/SD/AG>.pdf`, `grading_key_….pdf/.xlsx` | `exam_sheet_2023-06_task1_SD.pdf` | sheet INF.04-01-23.06-SD (SG = main session, SD = extra date, AG = adapted version) |
+| practice app | `<NN>_<topic>` | `04_dice_game` | 4th practice app |
+| component file | `<NN>_<topic>.jsx`, the blocks inside have IDs | `01_forms.jsx` → `FORM-06` | forms, block 6 |
+| VS Code snippet | the ID without the dash (+ `j` for the JSX half) | `form06`, `form06j` | FORM-06 logic, FORM-06 JSX |
+
+Exam task categories: `form_` (a form with an output), `list_` (an array rendered with `.map`).
+Names stay as they are where the exam or React decides them: `App.jsx`, `App.css`, the files given with the sheet (`dane.txt`, `szablon.html`), the folders the sheet names (`web` / `webowa`).
 
 ## Past web tasks
 
@@ -44,11 +60,13 @@ npm run dev      # viewer: run any exam task or practice app (?app=...), every b
 npm test         # app tests (grading-key checks) + every block renders and compiles
 node 4_TOOLS/gen-snippets.mjs   # after editing blocks: rebuilds .vscode snippets + 3_COMPONENTS/README.md
 ```
-On a new PC: run `npm install`, then `npm --prefix 9_VIEWER_AND_TESTS/tests install --legacy-peer-deps` (the tests use React from the root).
+On a new PC: run `npm install`, then `npm --prefix 9_SELF_TESTS/tests install --legacy-peer-deps` (the tests use React from the root).
 
 ---
 
 ## Exam day – steps
+Write the code the way [CODE_STYLE.md](CODE_STYLE.md) shows: one component, one `useState` per field, a named function for every action.
+
 1. **Read the sheet** and write down: the folder names (`web` / `webowa`, `testy` / `dokumentacja`…), the exact texts, the classes, the password of the materials archive.
 2. **Create the folders + project** (offline, no `npm install`):
    ```
@@ -138,7 +156,7 @@ git log                           (screenshot it if asked)
 | "sprawdź poprawność", "komunikat" | FORM-13, JS-07, JS-11 |
 | "wyczyść pola po dodaniu" | FORM-14 |
 | "suwak", "zakres" | FORM-16 |
-| "wypisz w konsoli w formacie …" | FORM-14, VIEW-10 |
+| "wypisz w konsoli w formacie …" | FORM-01 (`console.log` on submit), VIEW-10 (the text with variables) |
 | "lista numerowana / punktowana z tablicy", "liczba elementów" | LIST-01, LIST-02 |
 | "tabela z danych" | LIST-03 |
 | "bloki obok siebie: obraz, nagłówek, przycisk" | LIST-04, VIEW-06 |

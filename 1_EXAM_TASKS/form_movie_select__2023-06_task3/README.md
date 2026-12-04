@@ -25,4 +25,4 @@ Folders that year: `konsola`, `web`, `dokumentacja`.
 web1 = filled form, web2 = console output (whole screen, taskbar + IDE visible).
 
 ## Blocks used
-FORM-03 (select with fixed options), FORM-14 (log in this format), VIEW-05 (rule in a CSS file).
+FORM-01 (text input + submit), FORM-03 (select with fixed options), VIEW-10 (the `tytul: …; rodzaj: …` text), VIEW-05 (rule in a CSS file).

@@ -35,10 +35,10 @@ export function FormTekst() {
 
 //@ FORM-02 | number input -> Number(), check range, index into array (1-based) | useState
 export function FormNumer() {
-  const kursy = ['Programowanie w C#', 'Angular dla początkujących', 'Kurs Django'];
+  const kursy = ['Programowanie w C#', 'Angular dla początkujących', 'Kurs Django'];   // the same array as LIST-01: paste it once
   const [numer, setNumer] = useState('');
 
-  function zapisz(e) {
+  function zapiszNaKurs(e) {
     e.preventDefault();
     const liczba = Number(numer);     // input value is ALWAYS a string
     if (Number.isInteger(liczba) && liczba >= 1 && liczba <= kursy.length) {
@@ -49,7 +49,7 @@ export function FormNumer() {
   }
 
   return (
-    <form onSubmit={zapisz}>
+    <form onSubmit={zapiszNaKurs}>
       <div className="form-group mb-3">
         <label htmlFor="numer">Numer kursu:</label>
         <input
@@ -99,7 +99,7 @@ export function FormSelect() {
 //@ FORM-04 | select generated from an array with .map | useState
 export function FormSelectZTablicy() {
   const miasta = ['Warszawa', 'Kraków', 'Gdańsk', 'Wrocław'];
-  const [miasto, setMiasto] = useState(miasta[0]);
+  const [wybraneMiasto, setWybraneMiasto] = useState(miasta[0]);
 
   return (
     <div className="form-group mb-3">
@@ -107,14 +107,14 @@ export function FormSelectZTablicy() {
       <select
         className="form-control form-select"
         id="miasto"
-        value={miasto}
-        onChange={(e) => setMiasto(e.target.value)}
+        value={wybraneMiasto}
+        onChange={(e) => setWybraneMiasto(e.target.value)}
       >
-        {miasta.map((m) => (
-          <option key={m} value={m}>{m}</option>
+        {miasta.map((miasto) => (
+          <option key={miasto} value={miasto}>{miasto}</option>
         ))}
       </select>
-      <p>Wybrano: {miasto}</p>
+      <p>Wybrano: {wybraneMiasto}</p>
     </div>
   );
 }
@@ -352,29 +352,25 @@ export function FormWalidacja() {
 
 //@ FORM-14 | clear the form after submit (reset all states) | useState
 export function FormCzysc() {
-  const [tytul, setTytul] = useState('');
-  const [rodzaj, setRodzaj] = useState('');
+  const [produkt, setProdukt] = useState('');
+  const [ilosc, setIlosc] = useState('1');
 
-  function dodaj(e) {
+  function dodajProdukt(e) {
     e.preventDefault();
-    console.log(`tytul: ${tytul}; rodzaj: ${rodzaj}`);
-    setTytul('');
-    setRodzaj('');
+    console.log(`${produkt} x ${ilosc}`);
+    setProdukt('');            // every field back to its start value
+    setIlosc('1');
   }
 
   return (
-    <form onSubmit={dodaj}>
+    <form onSubmit={dodajProdukt}>
       <div className="form-group mb-2">
-        <label htmlFor="tytul">Tytuł filmu</label>
-        <input type="text" className="form-control" id="tytul" value={tytul} onChange={(e) => setTytul(e.target.value)} />
+        <label htmlFor="produkt">Produkt:</label>
+        <input type="text" className="form-control" id="produkt" value={produkt} onChange={(e) => setProdukt(e.target.value)} />
       </div>
       <div className="form-group mb-2">
-        <label htmlFor="rodzajFilmu">Rodzaj</label>
-        <select className="form-control form-select" id="rodzajFilmu" value={rodzaj} onChange={(e) => setRodzaj(e.target.value)}>
-          <option value=""></option>
-          <option value="1">Komedia</option>
-          <option value="2">Horror</option>
-        </select>
+        <label htmlFor="iloscSztuk">Ilość:</label>
+        <input type="number" className="form-control" id="iloscSztuk" value={ilosc} onChange={(e) => setIlosc(e.target.value)} />
       </div>
       <button type="submit" className="btn btn-primary">Dodaj</button>
     </form>
