@@ -408,15 +408,15 @@
       "</div>"
     ]
   },
-  "FORM-12 logic": {
+  "FORM-11 logic": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form12",
-      "FORM-12"
+      "form11",
+      "FORM-11"
     ],
     "description": "save a SNAPSHOT on submit, show it below the form (26.06) – LOGIC (above return) | needs useState",
     "body": [
-      "// FORM-12 save a SNAPSHOT on submit, show it below the form (26.06)",
+      "// FORM-11 save a SNAPSHOT on submit, show it below the form (26.06)",
       "const [adres, setAdres] = useState('');",
       "const [zapisanyAdres, setZapisanyAdres] = useState('');   // initial = what the illustration shows",
       "",
@@ -426,10 +426,10 @@
       "}"
     ]
   },
-  "FORM-12 JSX": {
+  "FORM-11 JSX": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form12j"
+      "form11j"
     ],
     "description": "save a SNAPSHOT on submit, show it below the form (26.06) – JSX (inside return)",
     "body": [
@@ -452,15 +452,15 @@
       "</div>"
     ]
   },
-  "FORM-13 logic": {
+  "FORM-12 logic": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form13",
-      "FORM-13"
+      "form12",
+      "FORM-12"
     ],
     "description": "validation: required fields, message on the page – LOGIC (above return) | needs useState",
     "body": [
-      "// FORM-13 validation: required fields, message on the page",
+      "// FORM-12 validation: required fields, message on the page",
       "const [login, setLogin] = useState('');",
       "const [haslo, setHaslo] = useState('');",
       "const [komunikat, setKomunikat] = useState('');",
@@ -477,10 +477,10 @@
       "}"
     ]
   },
-  "FORM-13 JSX": {
+  "FORM-12 JSX": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form13j"
+      "form12j"
     ],
     "description": "validation: required fields, message on the page – JSX (inside return)",
     "body": [
@@ -498,15 +498,15 @@
       "</form>"
     ]
   },
-  "FORM-14 logic": {
+  "FORM-13 logic": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form14",
-      "FORM-14"
+      "form13",
+      "FORM-13"
     ],
     "description": "clear the form after submit (reset all states) – LOGIC (above return) | needs useState",
     "body": [
-      "// FORM-14 clear the form after submit (reset all states)",
+      "// FORM-13 clear the form after submit (reset all states)",
       "const [tytul, setTytul] = useState('');",
       "const [rodzaj, setRodzaj] = useState('');",
       "",
@@ -518,10 +518,10 @@
       "}"
     ]
   },
-  "FORM-14 JSX": {
+  "FORM-13 JSX": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form14j"
+      "form13j"
     ],
     "description": "clear the form after submit (reset all states) – JSX (inside return)",
     "body": [
@@ -542,15 +542,15 @@
       "</form>"
     ]
   },
-  "FORM-15 logic": {
+  "FORM-14 logic": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form15",
-      "FORM-15"
+      "form14",
+      "FORM-14"
     ],
     "description": "button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz) – LOGIC (above return) | needs useState",
     "body": [
-      "// FORM-15 button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz)",
+      "// FORM-14 button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz)",
       "const [liczba, setLiczba] = useState(0);",
       "",
       "// fields to read? use a <form onSubmit> (FORM-01). Just an action? a button with onClick:",
@@ -559,10 +559,10 @@
       "}"
     ]
   },
-  "FORM-15 JSX": {
+  "FORM-14 JSX": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form15j"
+      "form14j"
     ],
     "description": "button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz) – JSX (inside return)",
     "body": [
@@ -572,22 +572,22 @@
       "</div>"
     ]
   },
-  "FORM-16 logic": {
+  "FORM-15 logic": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form16",
-      "FORM-16"
+      "form15",
+      "FORM-15"
     ],
     "description": "range slider with live value – LOGIC (above return) | needs useState",
     "body": [
-      "// FORM-16 range slider with live value",
+      "// FORM-15 range slider with live value",
       "const [glosnosc, setGlosnosc] = useState(50);"
     ]
   },
-  "FORM-16 JSX": {
+  "FORM-15 JSX": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form16j"
+      "form15j"
     ],
     "description": "range slider with live value – JSX (inside return)",
     "body": [
@@ -605,15 +605,15 @@
       "</div>"
     ]
   },
-  "FORM-17 logic": {
+  "FORM-16 logic": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form17",
-      "FORM-17"
+      "form16",
+      "FORM-16"
     ],
     "description": "useRef: put the cursor back in a field after clearing the form (focus) – LOGIC (above return) | needs useState, useRef",
     "body": [
-      "// FORM-17 useRef: put the cursor back in a field after clearing the form (focus)",
+      "// FORM-16 useRef: put the cursor back in a field after clearing the form (focus)",
       "const [nazwisko, setNazwisko] = useState('');",
       "const nazwiskoRef = useRef(null);",
       "",
@@ -623,10 +623,10 @@
       "}"
     ]
   },
-  "FORM-17 JSX": {
+  "FORM-16 JSX": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form17j"
+      "form16j"
     ],
     "description": "useRef: put the cursor back in a field after clearing the form (focus) – JSX (inside return)",
     "body": [
@@ -644,23 +644,23 @@
       "</div>"
     ]
   },
-  "FORM-18 logic": {
+  "FORM-17 logic": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form18",
-      "FORM-18"
+      "form17",
+      "FORM-17"
     ],
     "description": "date + tel inputs (time / email work the same; type only changes the picker) – LOGIC (above return) | needs useState",
     "body": [
-      "// FORM-18 date + tel inputs (time / email work the same; type only changes the picker)",
+      "// FORM-17 date + tel inputs (time / email work the same; type only changes the picker)",
       "const [data, setData] = useState('');",
       "const [telefon, setTelefon] = useState('');"
     ]
   },
-  "FORM-18 JSX": {
+  "FORM-17 JSX": {
     "scope": "javascriptreact,javascript",
     "prefix": [
-      "form18j"
+      "form17j"
     ],
     "description": "date + tel inputs (time / email work the same; type only changes the picker) – JSX (inside return)",
     "body": [

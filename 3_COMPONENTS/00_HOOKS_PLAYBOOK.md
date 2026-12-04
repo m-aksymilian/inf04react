@@ -254,4 +254,4 @@ function kliknij() {
 | practice dice / quiz / notes | arrays, index of the current question | – | – |
 | clock / countdown (not on a sheet yet) | seconds | `setInterval` + clean-up | – |
 
-Components with these patterns: `FORM-*` (useState in forms), `STATE-*` (updating arrays / objects), `EFF-*` (useEffect), `FORM-17` (useRef).
+Components with these patterns: `FORM-*` (useState in forms), `STATE-*` (updating arrays / objects), `EFF-*` (useEffect), `FORM-16` (useRef).

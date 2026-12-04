@@ -286,7 +286,7 @@ export function FormTextarea() {
   );
 }
 
-//@ FORM-12 | save a SNAPSHOT on submit, show it below the form (26.06) | useState
+//@ FORM-11 | save a SNAPSHOT on submit, show it below the form (26.06) | useState
 export function FormZapisane() {
   const [adres, setAdres] = useState('');
   const [zapisanyAdres, setZapisanyAdres] = useState('');   // initial = what the illustration shows
@@ -317,7 +317,7 @@ export function FormZapisane() {
   );
 }
 
-//@ FORM-13 | validation: required fields, message on the page | useState
+//@ FORM-12 | validation: required fields, message on the page | useState
 export function FormWalidacja() {
   const [login, setLogin] = useState('');
   const [haslo, setHaslo] = useState('');
@@ -350,7 +350,7 @@ export function FormWalidacja() {
   );
 }
 
-//@ FORM-14 | clear the form after submit (reset all states) | useState
+//@ FORM-13 | clear the form after submit (reset all states) | useState
 export function FormCzysc() {
   const [produkt, setProdukt] = useState('');
   const [ilosc, setIlosc] = useState('1');
@@ -377,7 +377,7 @@ export function FormCzysc() {
   );
 }
 
-//@ FORM-15 | button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz) | useState
+//@ FORM-14 | button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz) | useState
 export function FormPrzycisk() {
   const [liczba, setLiczba] = useState(0);
 
@@ -394,7 +394,7 @@ export function FormPrzycisk() {
   );
 }
 
-//@ FORM-16 | range slider with live value | useState
+//@ FORM-15 | range slider with live value | useState
 export function FormSuwak() {
   const [glosnosc, setGlosnosc] = useState(50);
 
@@ -414,7 +414,7 @@ export function FormSuwak() {
   );
 }
 
-//@ FORM-17 | useRef: put the cursor back in a field after clearing the form (focus) | useState, useRef
+//@ FORM-16 | useRef: put the cursor back in a field after clearing the form (focus) | useState, useRef
 export function FormRef() {
   const [nazwisko, setNazwisko] = useState('');
   const nazwiskoRef = useRef(null);
@@ -440,7 +440,7 @@ export function FormRef() {
   );
 }
 
-//@ FORM-18 | date + tel inputs (time / email work the same; type only changes the picker) | useState
+//@ FORM-17 | date + tel inputs (time / email work the same; type only changes the picker) | useState
 export function FormTypyPol() {
   const [data, setData] = useState('');
   const [telefon, setTelefon] = useState('');

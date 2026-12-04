@@ -37,4 +37,4 @@ Folders that year: `konsolowa`, `webowa`, `dokumentacja`. **egzamin** = a plain 
 3. Interaction with the checkbox **unchecked**
 
 ## Blocks used
-FORM-06 (checkbox → disabled), FORM-12 (snapshot on submit), VIEW-01 (ternary text).
+FORM-06 (checkbox → disabled), FORM-11 (snapshot on submit), VIEW-01 (ternary text).

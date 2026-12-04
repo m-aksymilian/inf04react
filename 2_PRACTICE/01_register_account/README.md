@@ -23,4 +23,4 @@ Run: `npm run dev` → `?app=01_register_account` · Files: `App.jsx` + `App.css
 Initial state · bad e-mail · different passwords · success.
 
 ## Blocks used
-FORM-13 (validation message), JS-11 (validators).
+FORM-12 (validation message), JS-11 (validators).

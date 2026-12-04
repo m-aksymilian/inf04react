@@ -20,4 +20,4 @@ Run: `npm run dev` → `?app=02_vet_visit` · Files: `App.jsx` + `App.css`.
 - [ ] The two placeholder-only fields have no visible label (like the mobile original). In a web exam, also add `<label htmlFor>` (it can be `className="visually-hidden"`), because every web key checks labels.
 
 ## Blocks used
-FORM-04 (select from array), FORM-16 (range), FORM-18 (time/date inputs), LIST-07 (find).
+FORM-04 (select from array), FORM-15 (range), FORM-17 (time/date inputs), LIST-07 (find).

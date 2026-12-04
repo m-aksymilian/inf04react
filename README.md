@@ -152,10 +152,10 @@ git log                           (screenshot it if asked)
 | "przełączniki", "switch", "kategorie" | FORM-07 |
 | "przyciski opcji", "radio", "jedna z" | FORM-08, FORM-09 |
 | "pole tekstowe wielowierszowe" | FORM-10 |
-| "po kliknięciu wyświetl pod formularzem" | FORM-12, VIEW-01 |
-| "sprawdź poprawność", "komunikat" | FORM-13, JS-07, JS-11 |
-| "wyczyść pola po dodaniu" | FORM-14 |
-| "suwak", "zakres" | FORM-16 |
+| "po kliknięciu wyświetl pod formularzem" | FORM-11, VIEW-01 |
+| "sprawdź poprawność", "komunikat" | FORM-12, JS-07, JS-11 |
+| "wyczyść pola po dodaniu" | FORM-13 |
+| "suwak", "zakres" | FORM-15 |
 | "wypisz w konsoli w formacie …" | FORM-01 (`console.log` on submit), VIEW-10 (the text with variables) |
 | "lista numerowana / punktowana z tablicy", "liczba elementów" | LIST-01, LIST-02 |
 | "tabela z danych" | LIST-03 |

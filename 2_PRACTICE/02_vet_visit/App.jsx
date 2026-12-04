@@ -13,7 +13,7 @@ function App() {
   ];
 
   const [wlasciciel, setWlasciciel] = useState('');
-  const [gatunek, setGatunek] = useState('');
+  const [wybranyGatunek, setWybranyGatunek] = useState('');
   const [maksymalnyWiek, setMaksymalnyWiek] = useState(20);
   const [wiek, setWiek] = useState(0);
   const [celWizyty, setCelWizyty] = useState('');
@@ -21,8 +21,8 @@ function App() {
   const [podsumowanie, setPodsumowanie] = useState('');
 
   function wybierzGatunek(nazwa) {
-    setGatunek(nazwa);
-    const wybrany = gatunki.find((g) => g.nazwa === nazwa);
+    setWybranyGatunek(nazwa);
+    const wybrany = gatunki.find((gatunek) => gatunek.nazwa === nazwa);
     setMaksymalnyWiek(wybrany.maksymalnyWiek);
     if (wiek > wybrany.maksymalnyWiek) {
       setWiek(wybrany.maksymalnyWiek);
@@ -31,7 +31,7 @@ function App() {
 
   function zatwierdz(e) {
     e.preventDefault();
-    setPodsumowanie(`${wlasciciel}, ${gatunek}, ${wiek}, ${celWizyty}, ${czas}`);
+    setPodsumowanie(`${wlasciciel}, ${wybranyGatunek}, ${wiek}, ${celWizyty}, ${czas}`);
   }
 
   return (
@@ -55,11 +55,11 @@ function App() {
             className="form-control"
             id="gatunek"
             size={gatunki.length}
-            value={gatunek}
+            value={wybranyGatunek}
             onChange={(e) => wybierzGatunek(e.target.value)}
           >
-            {gatunki.map((g) => (
-              <option key={g.nazwa} value={g.nazwa}>{g.nazwa}</option>
+            {gatunki.map((gatunek) => (
+              <option key={gatunek.nazwa} value={gatunek.nazwa}>{gatunek.nazwa}</option>
             ))}
           </select>
         </div>
