@@ -47,10 +47,10 @@
     "description": "number input -> Number(), check range, index into array (1-based) – LOGIC (above return) | needs useState",
     "body": [
       "// FORM-02 number input -> Number(), check range, index into array (1-based)",
-      "const kursy = ['Programowanie w C#', 'Angular dla początkujących', 'Kurs Django'];",
+      "const kursy = ['Programowanie w C#', 'Angular dla początkujących', 'Kurs Django'];   // the same array as LIST-01: paste it once",
       "const [numer, setNumer] = useState('');",
       "",
-      "function zapisz(e) {",
+      "function zapiszNaKurs(e) {",
       "  e.preventDefault();",
       "  const liczba = Number(numer);     // input value is ALWAYS a string",
       "  if (Number.isInteger(liczba) && liczba >= 1 && liczba <= kursy.length) {",
@@ -68,7 +68,7 @@
     ],
     "description": "number input -> Number(), check range, index into array (1-based) – JSX (inside return)",
     "body": [
-      "<form onSubmit={zapisz}>",
+      "<form onSubmit={zapiszNaKurs}>",
       "  <div className=\"form-group mb-3\">",
       "    <label htmlFor=\"numer\">Numer kursu:</label>",
       "    <input",
@@ -507,14 +507,14 @@
     "description": "clear the form after submit (reset all states) – LOGIC (above return) | needs useState",
     "body": [
       "// FORM-13 clear the form after submit (reset all states)",
-      "const [tytul, setTytul] = useState('');",
-      "const [rodzaj, setRodzaj] = useState('');",
+      "const [produkt, setProdukt] = useState('');",
+      "const [ilosc, setIlosc] = useState('1');",
       "",
-      "function dodaj(e) {",
+      "function dodajProdukt(e) {",
       "  e.preventDefault();",
-      "  console.log(`tytul: \\${tytul}; rodzaj: \\${rodzaj}`);",
-      "  setTytul('');",
-      "  setRodzaj('');",
+      "  console.log(`\\${produkt} x \\${ilosc}`);",
+      "  setProdukt('');            // every field back to its start value",
+      "  setIlosc('1');",
       "}"
     ]
   },
@@ -525,18 +525,14 @@
     ],
     "description": "clear the form after submit (reset all states) – JSX (inside return)",
     "body": [
-      "<form onSubmit={dodaj}>",
+      "<form onSubmit={dodajProdukt}>",
       "  <div className=\"form-group mb-2\">",
-      "    <label htmlFor=\"tytul\">Tytuł filmu</label>",
-      "    <input type=\"text\" className=\"form-control\" id=\"tytul\" value={tytul} onChange={(e) => setTytul(e.target.value)} />",
+      "    <label htmlFor=\"produkt\">Produkt:</label>",
+      "    <input type=\"text\" className=\"form-control\" id=\"produkt\" value={produkt} onChange={(e) => setProdukt(e.target.value)} />",
       "  </div>",
       "  <div className=\"form-group mb-2\">",
-      "    <label htmlFor=\"rodzajFilmu\">Rodzaj</label>",
-      "    <select className=\"form-control form-select\" id=\"rodzajFilmu\" value={rodzaj} onChange={(e) => setRodzaj(e.target.value)}>",
-      "      <option value=\"\"></option>",
-      "      <option value=\"1\">Komedia</option>",
-      "      <option value=\"2\">Horror</option>",
-      "    </select>",
+      "    <label htmlFor=\"iloscSztuk\">Ilość:</label>",
+      "    <input type=\"number\" className=\"form-control\" id=\"iloscSztuk\" value={ilosc} onChange={(e) => setIlosc(e.target.value)} />",
       "  </div>",
       "  <button type=\"submit\" className=\"btn btn-primary\">Dodaj</button>",
       "</form>"
@@ -784,6 +780,7 @@
     "description": "array of objects -> cards side by side (img + h4 + button) (25.01) – LOGIC (above return) | needs - (images in public/assets)",
     "body": [
       "// LIST-04 array of objects -> cards side by side (img + h4 + button) (25.01)",
+      "// with \"Pobierz\" +1 this array becomes state instead: const [zdjecia, setZdjecia] = useState([...]) (STATE-04)",
       "const zdjecia = [",
       "  { id: 0, alt: 'Mak', filename: 'obraz1.jpg', downloads: 35 },",
       "  { id: 1, alt: 'Bratek', filename: 'obraz2.jpg', downloads: 43 },",
@@ -1783,7 +1780,7 @@
     "description": "text from template string with variables + special chars ({' '}, &gt;) – LOGIC (above return)",
     "body": [
       "// VIEW-10 text from template string with variables + special chars ({' '}, &gt;)",
-      "const tytul = 'Vinci';",
+      "const tytul = 'Vinci';     // demo values: in your App these are your states (FORM-01, FORM-03)",
       "const rodzaj = 1;"
     ]
   },
