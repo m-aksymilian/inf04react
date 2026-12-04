@@ -1,15 +1,15 @@
 // Toolbox viewer (NOT exam code). `npm run dev` in the repo root opens it (vite root = 9_VIEWER_AND_TESTS).
 //   /                 -> index: ready apps + searchable list of building blocks
 //   /?app=<folder>    -> runs one ready app exactly like in an exam project (only its own CSS loads)
-//   /?blocks=<file>   -> live demo + copyable code of every block in one 2_BUILDING_BLOCKS file
+//   /?blocks=<file>   -> live demo + copyable code of every block in one 3_COMPONENTS file
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { parseBlocks } from './parseBlocks.js';
 
-const apps = import.meta.glob('../../1_READY_APPS/*/App.jsx');
-const appSources = import.meta.glob('../../1_READY_APPS/*/App.jsx', { query: '?raw', import: 'default', eager: true });
-const blockModules = import.meta.glob('../../2_BUILDING_BLOCKS/*.jsx');
-const blockSources = import.meta.glob('../../2_BUILDING_BLOCKS/*.jsx', { query: '?raw', import: 'default', eager: true });
+const apps = import.meta.glob(['../../1_EXAM_TASKS/*/App.jsx', '../../2_PRACTICE/*/App.jsx']);
+const appSources = import.meta.glob(['../../1_EXAM_TASKS/*/App.jsx', '../../2_PRACTICE/*/App.jsx'], { query: '?raw', import: 'default', eager: true });
+const blockModules = import.meta.glob('../../3_COMPONENTS/*.jsx');
+const blockSources = import.meta.glob('../../3_COMPONENTS/*.jsx', { query: '?raw', import: 'default', eager: true });
 
 import readme from '../../README.md?raw';
 
@@ -91,7 +91,7 @@ function CopyButton({ text, label = 'Copy' }) {
 }
 
 function BlocksPage({ file }) {
-  const path = `../../2_BUILDING_BLOCKS/${file}.jsx`;
+  const path = `../../3_COMPONENTS/${file}.jsx`;
   const [module, setModule] = useState(null);
   useEffect(() => {
     blockModules[path]?.().then(setModule);
@@ -140,12 +140,12 @@ function BlocksPage({ file }) {
 }
 
 function AppPage({ folder }) {
-  const path = `../../1_READY_APPS/${folder}/App.jsx`;
+  const path = Object.keys(apps).find((p) => folderOf(p) === folder);
   const [App, setApp] = useState(null);
   useEffect(() => {
-    apps[path]?.().then((m) => setApp(() => m.default));
+    path && apps[path]().then((m) => setApp(() => m.default));
   }, [path]);
-  if (!apps[path]) return <p>Unknown app {folder}</p>;
+  if (!path) return <p>Unknown app {folder}</p>;
   return (
     <>
       {App && <App />}

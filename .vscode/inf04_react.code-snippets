@@ -52,9 +52,9 @@
       "",
       "function zapisz(e) {",
       "  e.preventDefault();",
-      "  const n = Number(numer);     // input value is ALWAYS a string",
-      "  if (n >= 1 && n <= kursy.length) {",
-      "    console.log(kursy[n - 1]);",
+      "  const liczba = Number(numer);     // input value is ALWAYS a string",
+      "  if (Number.isInteger(liczba) && liczba >= 1 && liczba <= kursy.length) {",
+      "    console.log(kursy[liczba - 1]);",
       "  } else {",
       "    console.log('Nieprawidłowy numer kursu');",
       "  }",
@@ -247,7 +247,16 @@
     "body": [
       "// FORM-07 switches (form-switch, inline) for several categories (25.01)",
       "const [kwiaty, setKwiaty] = useState(true);",
-      "const [zwierzeta, setZwierzeta] = useState(true);"
+      "const [zwierzeta, setZwierzeta] = useState(true);",
+      "",
+      "// the 25.01 key wants a FUNCTION for each switch",
+      "function zmienKwiaty() {",
+      "  setKwiaty(!kwiaty);",
+      "}",
+      "",
+      "function zmienZwierzeta() {",
+      "  setZwierzeta(!zwierzeta);",
+      "}"
     ]
   },
   "FORM-07 JSX": {
@@ -264,7 +273,7 @@
       "      type=\"checkbox\"",
       "      id=\"kwiaty\"",
       "      checked={kwiaty}",
-      "      onChange={(e) => setKwiaty(e.target.checked)}",
+      "      onChange={zmienKwiaty}",
       "    />",
       "    <label className=\"form-check-label\" htmlFor=\"kwiaty\">Kwiaty</label>",
       "  </div>",
@@ -274,11 +283,11 @@
       "      type=\"checkbox\"",
       "      id=\"zwierzeta\"",
       "      checked={zwierzeta}",
-      "      onChange={(e) => setZwierzeta(e.target.checked)}",
+      "      onChange={zmienZwierzeta}",
       "    />",
       "    <label className=\"form-check-label\" htmlFor=\"zwierzeta\">Zwierzęta</label>",
       "  </div>",
-      "  <p>kwiaty: {String(kwiaty)}, zwierzęta: {String(zwierzeta)}</p>",
+      "  <p>{kwiaty ? 'kwiaty włączone' : 'kwiaty wyłączone'}</p>",
       "</div>"
     ]
   },
@@ -308,9 +317,8 @@
       "      type=\"radio\"",
       "      name=\"plec\"",
       "      id=\"kobieta\"",
-      "      value=\"K\"",
       "      checked={plec === 'K'}",
-      "      onChange={(e) => setPlec(e.target.value)}",
+      "      onChange={() => setPlec('K')}",
       "    />",
       "    <label className=\"form-check-label\" htmlFor=\"kobieta\">Kobieta</label>",
       "  </div>",
@@ -320,9 +328,8 @@
       "      type=\"radio\"",
       "      name=\"plec\"",
       "      id=\"mezczyzna\"",
-      "      value=\"M\"",
       "      checked={plec === 'M'}",
-      "      onChange={(e) => setPlec(e.target.value)}",
+      "      onChange={() => setPlec('M')}",
       "    />",
       "    <label className=\"form-check-label\" htmlFor=\"mezczyzna\">Mężczyzna</label>",
       "  </div>",
@@ -351,18 +358,17 @@
     "description": "radio group generated from an array – JSX (inside return)",
     "body": [
       "<div className=\"form-group mb-3\">",
-      "  {rozmiary.map((r) => (",
-      "    <div key={r} className=\"form-check form-check-inline\">",
+      "  {rozmiary.map((element) => (",
+      "    <div key={element} className=\"form-check form-check-inline\">",
       "      <input",
       "        className=\"form-check-input\"",
       "        type=\"radio\"",
       "        name=\"rozmiar\"",
-      "        id={'rozmiar' + r}",
-      "        value={r}",
-      "        checked={rozmiar === r}",
-      "        onChange={(e) => setRozmiar(e.target.value)}",
+      "        id={`rozmiar\\${element}`}",
+      "        checked={rozmiar === element}",
+      "        onChange={() => setRozmiar(element)}",
       "      />",
-      "      <label className=\"form-check-label\" htmlFor={'rozmiar' + r}>{r}</label>",
+      "      <label className=\"form-check-label\" htmlFor={`rozmiar\\${element}`}>{element}</label>",
       "    </div>",
       "  ))}",
       "  <p>Rozmiar: {rozmiar}</p>",
@@ -402,51 +408,6 @@
       "</div>"
     ]
   },
-  "FORM-11 logic": {
-    "scope": "javascriptreact,javascript",
-    "prefix": [
-      "form11",
-      "FORM-11"
-    ],
-    "description": "ONE object state for many fields, handler uses e.target.name – LOGIC (above return) | needs useState",
-    "body": [
-      "// FORM-11 ONE object state for many fields, handler uses e.target.name",
-      "const [dane, setDane] = useState({ imie: '', email: '', wiek: '' });",
-      "",
-      "function zmien(e) {",
-      "  setDane({ ...dane, [e.target.name]: e.target.value });   // name attr = key in the object",
-      "}",
-      "",
-      "function wyslij(e) {",
-      "  e.preventDefault();",
-      "  console.log(dane);",
-      "}"
-    ]
-  },
-  "FORM-11 JSX": {
-    "scope": "javascriptreact,javascript",
-    "prefix": [
-      "form11j"
-    ],
-    "description": "ONE object state for many fields, handler uses e.target.name – JSX (inside return)",
-    "body": [
-      "<form onSubmit={wyslij}>",
-      "  <div className=\"form-group mb-2\">",
-      "    <label htmlFor=\"imieKlienta\">Imię:</label>",
-      "    <input type=\"text\" className=\"form-control\" id=\"imieKlienta\" name=\"imie\" value={dane.imie} onChange={zmien} />",
-      "  </div>",
-      "  <div className=\"form-group mb-2\">",
-      "    <label htmlFor=\"emailKlienta\">E-mail:</label>",
-      "    <input type=\"email\" className=\"form-control\" id=\"emailKlienta\" name=\"email\" value={dane.email} onChange={zmien} />",
-      "  </div>",
-      "  <div className=\"form-group mb-2\">",
-      "    <label htmlFor=\"wiekKlienta\">Wiek:</label>",
-      "    <input type=\"number\" className=\"form-control\" id=\"wiekKlienta\" name=\"wiek\" value={dane.wiek} onChange={zmien} />",
-      "  </div>",
-      "  <button type=\"submit\" className=\"btn btn-primary\">Wyślij</button>",
-      "</form>"
-    ]
-  },
   "FORM-12 logic": {
     "scope": "javascriptreact,javascript",
     "prefix": [
@@ -457,11 +418,11 @@
     "body": [
       "// FORM-12 save a SNAPSHOT on submit, show it below the form (26.06)",
       "const [adres, setAdres] = useState('');",
-      "const [zapisane, setZapisane] = useState({ adres: '' });   // initial = what the illustration shows",
+      "const [zapisanyAdres, setZapisanyAdres] = useState('');   // initial = what the illustration shows",
       "",
       "function zapisz(e) {",
       "  e.preventDefault();",
-      "  setZapisane({ adres: adres });",
+      "  setZapisanyAdres(adres);",
       "}"
     ]
   },
@@ -487,7 +448,7 @@
       "    </div>",
       "    <button type=\"submit\" className=\"btn btn-primary m-2\">Zapisz</button>",
       "  </form>",
-      "  <p className=\"p-2 text-primary lead\">Adres: {zapisane.adres}</p>",
+      "  <p className=\"p-2 text-primary lead\">Adres: {zapisanyAdres}</p>",
       "</div>"
     ]
   },
@@ -511,7 +472,7 @@
       "  } else if (haslo.length < 8) {",
       "    setKomunikat('Hasło musi mieć co najmniej 8 znaków');",
       "  } else {",
-      "    setKomunikat('Zalogowano: ' + login);",
+      "    setKomunikat(`Zalogowano: \\${login}`);",
       "  }",
       "}"
     ]
@@ -587,14 +548,14 @@
       "form15",
       "FORM-15"
     ],
-    "description": "button with onClick instead of a form (no submit, no reload) – LOGIC (above return) | needs useState",
+    "description": "button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz) – LOGIC (above return) | needs useState",
     "body": [
-      "// FORM-15 button with onClick instead of a form (no submit, no reload)",
-      "const [tekst, setTekst] = useState('');",
+      "// FORM-15 button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz)",
+      "const [liczba, setLiczba] = useState(0);",
       "",
-      "function pokaz() {",
-      "  console.log(tekst);",
-      "  alert('Wpisano: ' + tekst);",
+      "// fields to read? use a <form onSubmit> (FORM-01). Just an action? a button with onClick:",
+      "function losuj() {",
+      "  setLiczba(Math.floor(Math.random() * 6) + 1);",
       "}"
     ]
   },
@@ -603,12 +564,11 @@
     "prefix": [
       "form15j"
     ],
-    "description": "button with onClick instead of a form (no submit, no reload) – JSX (inside return)",
+    "description": "button with onClick for an ACTION without a form (Losuj, Dalej, Pobierz) – JSX (inside return)",
     "body": [
-      "<div className=\"form-group mb-3\">",
-      "  <label htmlFor=\"tekst\">Tekst:</label>",
-      "  <input type=\"text\" className=\"form-control\" id=\"tekst\" value={tekst} onChange={(e) => setTekst(e.target.value)} />",
-      "  <button type=\"button\" className=\"btn btn-primary mt-2\" onClick={pokaz}>Pokaż</button>",
+      "<div>",
+      "  <button type=\"button\" className=\"btn btn-primary\" onClick={losuj}>Losuj</button>",
+      "  <p className=\"mt-2\">Wylosowano: {liczba}</p>",
       "</div>"
     ]
   },
@@ -651,14 +611,15 @@
       "form17",
       "FORM-17"
     ],
-    "description": "uncontrolled input read with useRef (allowed: \"React way\", not DOM) – LOGIC (above return) | needs useRef",
+    "description": "useRef: put the cursor back in a field after clearing the form (focus) – LOGIC (above return) | needs useState, useRef",
     "body": [
-      "// FORM-17 uncontrolled input read with useRef (allowed: \"React way\", not DOM)",
-      "const poleRef = useRef(null);",
+      "// FORM-17 useRef: put the cursor back in a field after clearing the form (focus)",
+      "const [nazwisko, setNazwisko] = useState('');",
+      "const nazwiskoRef = useRef(null);",
       "",
-      "function pokaz(e) {",
-      "  e.preventDefault();",
-      "  console.log(poleRef.current.value);",
+      "function wyczysc() {",
+      "  setNazwisko('');",
+      "  nazwiskoRef.current.focus();      // the React way to reach an input (no DOM methods)",
       "}"
     ]
   },
@@ -667,15 +628,20 @@
     "prefix": [
       "form17j"
     ],
-    "description": "uncontrolled input read with useRef (allowed: \"React way\", not DOM) – JSX (inside return)",
+    "description": "useRef: put the cursor back in a field after clearing the form (focus) – JSX (inside return)",
     "body": [
-      "<form onSubmit={pokaz}>",
-      "  <div className=\"form-group mb-3\">",
-      "    <label htmlFor=\"nazwisko\">Nazwisko:</label>",
-      "    <input type=\"text\" className=\"form-control\" id=\"nazwisko\" ref={poleRef} />",
-      "  </div>",
-      "  <button type=\"submit\" className=\"btn btn-primary\">Pokaż</button>",
-      "</form>"
+      "<div className=\"form-group mb-3\">",
+      "  <label htmlFor=\"nazwisko\">Nazwisko:</label>",
+      "  <input",
+      "    type=\"text\"",
+      "    className=\"form-control\"",
+      "    id=\"nazwisko\"",
+      "    ref={nazwiskoRef}",
+      "    value={nazwisko}",
+      "    onChange={(e) => setNazwisko(e.target.value)}",
+      "  />",
+      "  <button type=\"button\" className=\"btn btn-secondary mt-2\" onClick={wyczysc}>Wyczyść</button>",
+      "</div>"
     ]
   },
   "FORM-18 logic": {
@@ -746,9 +712,9 @@
       "list02",
       "LIST-02"
     ],
-    "description": "map with index (number before item, key = index) – LOGIC (above return)",
+    "description": "map with index (number before item) – LOGIC (above return)",
     "body": [
-      "// LIST-02 map with index (number before item, key = index)",
+      "// LIST-02 map with index (number before item)",
       "const produkty = ['Chleb', 'Mleko', 'Masło'];"
     ]
   },
@@ -757,11 +723,11 @@
     "prefix": [
       "list02j"
     ],
-    "description": "map with index (number before item, key = index) – JSX (inside return)",
+    "description": "map with index (number before item) – JSX (inside return)",
     "body": [
       "<ul className=\"list-group\">",
-      "  {produkty.map((p, i) => (",
-      "    <li key={i} className=\"list-group-item\">{i + 1}. {p}</li>",
+      "  {produkty.map((produkt, indeks) => (",
+      "    <li key={produkt} className=\"list-group-item\">{indeks + 1}. {produkt}</li>",
       "  ))}",
       "</ul>"
     ]
@@ -798,11 +764,11 @@
       "    </tr>",
       "  </thead>",
       "  <tbody>",
-      "    {uczniowie.map((u) => (",
-      "      <tr key={u.id}>",
-      "        <td>{u.id}</td>",
-      "        <td>{u.imie}</td>",
-      "        <td>{u.ocena}</td>",
+      "    {uczniowie.map((uczen) => (",
+      "      <tr key={uczen.id}>",
+      "        <td>{uczen.id}</td>",
+      "        <td>{uczen.imie}</td>",
+      "        <td>{uczen.ocena}</td>",
       "      </tr>",
       "    ))}",
       "  </tbody>",
@@ -832,11 +798,11 @@
     "description": "array of objects -> cards side by side (img + h4 + button) (25.01) – JSX (inside return)",
     "body": [
       "<div className=\"d-flex flex-wrap\">",
-      "  {zdjecia.map((z) => (",
-      "    <div key={z.id} className=\"text-center\">",
-      "      <img src={'/assets/' + z.filename} alt={z.alt} className=\"rounded m-1\" width=\"120\" />",
-      "      <h4>Pobrań: {z.downloads}</h4>",
-      "      <button type=\"button\" className=\"btn btn-success\">Pobierz</button>",
+      "  {zdjecia.map((zdjecie) => (",
+      "    <div key={zdjecie.id} className=\"text-center\">",
+      "      <img src={`/assets/\\${zdjecie.filename}`} alt={zdjecie.alt} className=\"rounded m-1\" width=\"120\" />",
+      "      <h4>Pobrań: {zdjecie.downloads}</h4>",
+      "      <button type=\"button\" className=\"btn btn-success\">Pobierz</button>   {/* +1 on click: STATE-04 */}",
       "    </div>",
       "  ))}",
       "</div>"
@@ -852,7 +818,7 @@
     "body": [
       "// LIST-05 render only items that pass a condition (filter -> map)",
       "const oceny = [5, 2, 4, 1, 3, 6];",
-      "const zdane = oceny.filter((o) => o >= 2);"
+      "const zdane = oceny.filter((ocena) => ocena >= 2);"
     ]
   },
   "LIST-05 JSX": {
@@ -877,6 +843,10 @@
       "const [pokazParzyste, setPokazParzyste] = useState(true);",
       "const liczby = [1, 2, 3, 4, 5, 6];",
       "",
+      "function przelacz() {",
+      "  setPokazParzyste(!pokazParzyste);",
+      "}",
+      "",
       "function rysuj(liczba) {",
       "  if (liczba % 2 === 0 && !pokazParzyste) {",
       "    return null;                     // nothing is rendered for this element",
@@ -893,10 +863,10 @@
     "description": "condition INSIDE map: function with if + return (25.01 key wording) – JSX (inside return)",
     "body": [
       "<div>",
-      "  <button type=\"button\" className=\"btn btn-sm btn-outline-secondary mb-2\" onClick={() => setPokazParzyste(!pokazParzyste)}>",
+      "  <button type=\"button\" className=\"btn btn-sm btn-outline-secondary mb-2\" onClick={przelacz}>",
       "    parzyste: {pokazParzyste ? 'widoczne' : 'ukryte'}",
       "  </button>",
-      "  <div>{liczby.map(rysuj)}</div>",
+      "  <div>{liczby.map((liczba) => rysuj(liczba))}</div>",
       "</div>"
     ]
   },
@@ -913,8 +883,8 @@
       "  { id: 1, imie: 'Anna' },",
       "  { id: 2, imie: 'Jan' },",
       "];",
-      "const szukana = osoby.find((o) => o.id === 2);          // undefined if not found",
-      "const indeks = osoby.findIndex((o) => o.imie === 'Anna'); // -1 if not found"
+      "const szukana = osoby.find((osoba) => osoba.id === 2);              // undefined if not found",
+      "const indeks = osoby.findIndex((osoba) => osoba.imie === 'Anna');   // -1 if not found"
     ]
   },
   "LIST-07 JSX": {
@@ -933,15 +903,12 @@
       "list08",
       "LIST-08"
     ],
-    "description": "sort a COPY (never sort state in place): numbers, strings, by field – LOGIC (above return)",
+    "description": "sort a COPY of numbers (never sort state in place) – LOGIC (above return)",
     "body": [
-      "// LIST-08 sort a COPY (never sort state in place): numbers, strings, by field",
+      "// LIST-08 sort a COPY of numbers (never sort state in place)",
       "const liczby = [10, 2, 33, 4];",
-      "const rosnaco = [...liczby].sort((a, b) => a - b);      // without (a,b)=>a-b: \"10\" < \"2\"!",
-      "const imiona = ['Żaneta', 'Adam', 'łukasz', 'Ewa'];",
-      "const alfabetycznie = [...imiona].sort((a, b) => a.localeCompare(b, 'pl'));",
-      "const ludzie = [{ imie: 'Jan', wiek: 30 }, { imie: 'Ala', wiek: 20 }];",
-      "const wgWieku = [...ludzie].sort((a, b) => a.wiek - b.wiek);"
+      "const rosnaco = [...liczby].sort((a, b) => a - b);      // without (a, b) => a - b: \"10\" < \"2\"!",
+      "const malejaco = [...liczby].sort((a, b) => b - a);"
     ]
   },
   "LIST-08 JSX": {
@@ -949,13 +916,9 @@
     "prefix": [
       "list08j"
     ],
-    "description": "sort a COPY (never sort state in place): numbers, strings, by field – JSX (inside return)",
+    "description": "sort a COPY of numbers (never sort state in place) – JSX (inside return)",
     "body": [
-      "<ul>",
-      "  <li>{rosnaco.join(', ')}</li>",
-      "  <li>{alfabetycznie.join(', ')}</li>",
-      "  <li>{wgWieku.map((l) => l.imie).join(', ')}</li>",
-      "</ul>"
+      "<p>rosnąco: {rosnaco.join(', ')} · malejąco: {malejaco.join(', ')}</p>"
     ]
   },
   "LIST-09 logic": {
@@ -964,14 +927,23 @@
       "list09",
       "LIST-09"
     ],
-    "description": "sum / average / min / max of an array (reduce, Math) – LOGIC (above return)",
+    "description": "sum / average / min / max of an array (one loop) – LOGIC (above return)",
     "body": [
-      "// LIST-09 sum / average / min / max of an array (reduce, Math)",
+      "// LIST-09 sum / average / min / max of an array (one loop)",
       "const ceny = [12.5, 7, 30, 4.99];",
-      "const suma = ceny.reduce((acc, c) => acc + c, 0);",
-      "const srednia = ceny.length > 0 ? suma / ceny.length : 0;",
-      "const min = Math.min(...ceny);",
-      "const max = Math.max(...ceny);"
+      "let suma = 0;",
+      "let min = ceny[0];",
+      "let max = ceny[0];",
+      "for (const cena of ceny) {",
+      "  suma = suma + cena;",
+      "  if (cena < min) {",
+      "    min = cena;",
+      "  }",
+      "  if (cena > max) {",
+      "    max = cena;",
+      "  }",
+      "}",
+      "const srednia = suma / ceny.length;"
     ]
   },
   "LIST-09 JSX": {
@@ -979,7 +951,7 @@
     "prefix": [
       "list09j"
     ],
-    "description": "sum / average / min / max of an array (reduce, Math) – JSX (inside return)",
+    "description": "sum / average / min / max of an array (one loop) – JSX (inside return)",
     "body": [
       "<p>suma: {suma.toFixed(2)}, średnia: {srednia.toFixed(2)}, min: {min}, max: {max}</p>"
     ]
@@ -995,7 +967,7 @@
       "// LIST-10 search box: filter list by typed text (case-insensitive)",
       "const miasta = ['Warszawa', 'Kraków', 'Wrocław', 'Gdańsk', 'Poznań'];",
       "const [szukaj, setSzukaj] = useState('');",
-      "const wynik = miasta.filter((m) => m.toLowerCase().includes(szukaj.toLowerCase()));"
+      "const wynik = miasta.filter((miasto) => miasto.toLowerCase().includes(szukaj.toLowerCase()));"
     ]
   },
   "LIST-10 JSX": {
@@ -1011,7 +983,7 @@
       "    <input type=\"text\" className=\"form-control\" id=\"szukaj\" value={szukaj} onChange={(e) => setSzukaj(e.target.value)} />",
       "  </div>",
       "  <ul>",
-      "    {wynik.map((m) => <li key={m}>{m}</li>)}",
+      "    {wynik.map((miasto) => <li key={miasto}>{miasto}</li>)}",
       "  </ul>",
       "  {wynik.length === 0 && <p>Brak wyników</p>}",
       "</div>"
@@ -1023,17 +995,23 @@
       "list11",
       "LIST-11"
     ],
-    "description": "group / filter by category select (category numbers like in dane.txt) – LOGIC (above return) | needs useState",
+    "description": "filter by category select (category numbers like in dane.txt) – LOGIC (above return) | needs useState",
     "body": [
-      "// LIST-11 group / filter by category select (category numbers like in dane.txt)",
-      "const kategorie = ['', 'kwiaty', 'zwierzęta', 'samochody'];   // index = category number",
+      "// LIST-11 filter by category select (category numbers like in dane.txt)",
       "const elementy = [",
       "  { id: 1, nazwa: 'Róża', category: 1 },",
       "  { id: 2, nazwa: 'Kot', category: 2 },",
       "  { id: 3, nazwa: 'Fiat', category: 3 },",
       "  { id: 4, nazwa: 'Tulipan', category: 1 },",
       "];",
-      "const [wybrana, setWybrana] = useState(0);                     // 0 = all"
+      "const [wybrana, setWybrana] = useState(0);                     // 0 = all",
+      "",
+      "function rysuj(element) {",
+      "  if (wybrana !== 0 && element.category !== wybrana) {",
+      "    return null;",
+      "  }",
+      "  return <li key={element.id}>{element.nazwa}</li>;",
+      "}"
     ]
   },
   "LIST-11 JSX": {
@@ -1041,19 +1019,17 @@
     "prefix": [
       "list11j"
     ],
-    "description": "group / filter by category select (category numbers like in dane.txt) – JSX (inside return)",
+    "description": "filter by category select (category numbers like in dane.txt) – JSX (inside return)",
     "body": [
       "<div>",
       "  <label htmlFor=\"kategoria\">Kategoria:</label>",
       "  <select className=\"form-control form-select mb-2\" id=\"kategoria\" value={wybrana} onChange={(e) => setWybrana(Number(e.target.value))}>",
-      "    <option value={0}>wszystkie</option>",
-      "    {kategorie.map((k, i) => i > 0 && <option key={i} value={i}>{k}</option>)}",
+      "    <option value=\"0\">wszystkie</option>",
+      "    <option value=\"1\">kwiaty</option>",
+      "    <option value=\"2\">zwierzęta</option>",
+      "    <option value=\"3\">samochody</option>",
       "  </select>",
-      "  <ul>",
-      "    {elementy",
-      "      .filter((el) => wybrana === 0 || el.category === wybrana)",
-      "      .map((el) => <li key={el.id}>{el.nazwa} ({kategorie[el.category]})</li>)}",
-      "  </ul>",
+      "  <ul>{elementy.map((element) => rysuj(element))}</ul>",
       "</div>"
     ]
   },
@@ -1063,11 +1039,10 @@
       "list12",
       "LIST-12"
     ],
-    "description": "includes / indexOf / some / every on arrays – LOGIC (above return)",
+    "description": "is it in the array? includes / indexOf – LOGIC (above return)",
     "body": [
-      "// LIST-12 includes / indexOf / some / every on arrays",
-      "const koszyk = ['jabłko', 'banan'];",
-      "const oceny = [4, 5, 3];"
+      "// LIST-12 is it in the array? includes / indexOf",
+      "const koszyk = ['jabłko', 'banan'];"
     ]
   },
   "LIST-12 JSX": {
@@ -1075,13 +1050,11 @@
     "prefix": [
       "list12j"
     ],
-    "description": "includes / indexOf / some / every on arrays – JSX (inside return)",
+    "description": "is it in the array? includes / indexOf – JSX (inside return)",
     "body": [
       "<ul>",
-      "  <li>includes banan: {String(koszyk.includes('banan'))}</li>",
-      "  <li>indexOf gruszka: {koszyk.indexOf('gruszka')}</li>",
-      "  <li>some &lt; 3: {String(oceny.some((o) => o < 3))}</li>",
-      "  <li>every &gt;= 3: {String(oceny.every((o) => o >= 3))}</li>",
+      "  <li>jest banan: {koszyk.includes('banan') ? 'tak' : 'nie'}</li>",
+      "  <li>indeks gruszki: {koszyk.indexOf('gruszka')} (-1 = brak)</li>",
       "</ul>"
     ]
   },
@@ -1110,9 +1083,9 @@
     "body": [
       "<table className=\"table table-bordered w-auto\">",
       "  <tbody>",
-      "    {plansza.map((wiersz, w) => (",
-      "      <tr key={w}>",
-      "        {wiersz.map((pole, k) => <td key={k}>{pole}</td>)}",
+      "    {plansza.map((wiersz, numerWiersza) => (",
+      "      <tr key={numerWiersza}>",
+      "        {wiersz.map((pole) => <td key={pole}>{pole}</td>)}",
       "      </tr>",
       "    ))}",
       "  </tbody>",
@@ -1125,11 +1098,14 @@
       "list14",
       "LIST-14"
     ],
-    "description": "array of numbers 1..n generated (Array.from) – LOGIC (above return)",
+    "description": "array of numbers 1..n made with a loop – LOGIC (above return)",
     "body": [
-      "// LIST-14 array of numbers 1..n generated (Array.from)",
+      "// LIST-14 array of numbers 1..n made with a loop",
       "const n = 5;",
-      "const liczby = Array.from({ length: n }, (_, i) => i + 1);   // [1, 2, 3, 4, 5]"
+      "const liczby = [];",
+      "for (let i = 1; i <= n; i++) {",
+      "  liczby.push(i);",
+      "}"
     ]
   },
   "LIST-14 JSX": {
@@ -1137,7 +1113,7 @@
     "prefix": [
       "list14j"
     ],
-    "description": "array of numbers 1..n generated (Array.from) – JSX (inside return)",
+    "description": "array of numbers 1..n made with a loop – JSX (inside return)",
     "body": [
       "<p>{liczby.join(' ')}</p>"
     ]
@@ -1151,7 +1127,19 @@
     "description": "counter + / - / reset – LOGIC (above return) | needs useState",
     "body": [
       "// STATE-01 counter + / - / reset",
-      "const [licznik, setLicznik] = useState(0);"
+      "const [licznik, setLicznik] = useState(0);",
+      "",
+      "function zwieksz() {",
+      "  setLicznik(licznik + 1);",
+      "}",
+      "",
+      "function zmniejsz() {",
+      "  setLicznik(licznik - 1);",
+      "}",
+      "",
+      "function zeruj() {",
+      "  setLicznik(0);",
+      "}"
     ]
   },
   "STATE-01 JSX": {
@@ -1163,9 +1151,9 @@
     "body": [
       "<div>",
       "  <h4>Licznik: {licznik}</h4>",
-      "  <button type=\"button\" className=\"btn btn-primary me-1\" onClick={() => setLicznik(licznik + 1)}>+</button>",
-      "  <button type=\"button\" className=\"btn btn-primary me-1\" onClick={() => setLicznik(licznik - 1)}>-</button>",
-      "  <button type=\"button\" className=\"btn btn-secondary\" onClick={() => setLicznik(0)}>Zeruj</button>",
+      "  <button type=\"button\" className=\"btn btn-primary me-1\" onClick={zwieksz}>+</button>",
+      "  <button type=\"button\" className=\"btn btn-primary me-1\" onClick={zmniejsz}>-</button>",
+      "  <button type=\"button\" className=\"btn btn-secondary\" onClick={zeruj}>Zeruj</button>",
       "</div>"
     ]
   },
@@ -1175,15 +1163,15 @@
       "state02",
       "STATE-02"
     ],
-    "description": "functional update setX(prev => ...) (safe in timers / many updates) – LOGIC (above return) | needs useState",
+    "description": "functional update setX(poprzedni => ...): only inside timers or for several updates in a row – LOGIC (above return) | needs useState",
     "body": [
-      "// STATE-02 functional update setX(prev => ...) (safe in timers / many updates)",
+      "// STATE-02 functional update setX(poprzedni => ...): only inside timers or for several updates in a row",
       "const [punkty, setPunkty] = useState(0);",
       "",
       "function dodajTrzy() {",
-      "  setPunkty((p) => p + 1);   // with setPunkty(punkty + 1) three times you'd get only +1",
-      "  setPunkty((p) => p + 1);",
-      "  setPunkty((p) => p + 1);",
+      "  setPunkty((poprzednie) => poprzednie + 1);   // with setPunkty(punkty + 1) three times you'd get only +1",
+      "  setPunkty((poprzednie) => poprzednie + 1);",
+      "  setPunkty((poprzednie) => poprzednie + 1);",
       "}"
     ]
   },
@@ -1192,7 +1180,7 @@
     "prefix": [
       "state02j"
     ],
-    "description": "functional update setX(prev => ...) (safe in timers / many updates) – JSX (inside return)",
+    "description": "functional update setX(poprzedni => ...): only inside timers or for several updates in a row – JSX (inside return)",
     "body": [
       "<div>",
       "  <p>Punkty: {punkty}</p>",
@@ -1209,7 +1197,11 @@
     "description": "toggle boolean (show / hide, on / off) – LOGIC (above return) | needs useState",
     "body": [
       "// STATE-03 toggle boolean (show / hide, on / off)",
-      "const [widoczny, setWidoczny] = useState(false);"
+      "const [widoczny, setWidoczny] = useState(false);",
+      "",
+      "function przelacz() {",
+      "  setWidoczny(!widoczny);",
+      "}"
     ]
   },
   "STATE-03 JSX": {
@@ -1220,7 +1212,7 @@
     "description": "toggle boolean (show / hide, on / off) – JSX (inside return)",
     "body": [
       "<div>",
-      "  <button type=\"button\" className=\"btn btn-info mb-2\" onClick={() => setWidoczny(!widoczny)}>",
+      "  <button type=\"button\" className=\"btn btn-info mb-2\" onClick={przelacz}>",
       "    {widoczny ? 'Ukryj' : 'Pokaż'}",
       "  </button>",
       "  {widoczny && <p>Tajna treść</p>}",
@@ -1242,7 +1234,13 @@
       "]);",
       "",
       "function pobierz(id) {",
-      "  setZdjecia(zdjecia.map((z) => (z.id === id ? { ...z, downloads: z.downloads + 1 } : z)));",
+      "  const nowe = zdjecia.map((zdjecie) => {",
+      "    if (zdjecie.id === id) {",
+      "      return { ...zdjecie, downloads: zdjecie.downloads + 1 };   // a changed COPY of this one object",
+      "    }",
+      "    return zdjecie;",
+      "  });",
+      "  setZdjecia(nowe);",
       "}"
     ]
   },
@@ -1254,10 +1252,10 @@
     "description": "increment a field of ONE object in an array by id (25.01 Pobierz) – JSX (inside return)",
     "body": [
       "<ul>",
-      "  {zdjecia.map((z) => (",
-      "    <li key={z.id}>",
-      "      {z.alt} - Pobrań: {z.downloads}{' '}",
-      "      <button type=\"button\" className=\"btn btn-success btn-sm\" onClick={() => pobierz(z.id)}>Pobierz</button>",
+      "  {zdjecia.map((zdjecie) => (",
+      "    <li key={zdjecie.id}>",
+      "      {zdjecie.alt} - Pobrań: {zdjecie.downloads}{' '}",
+      "      <button type=\"button\" className=\"btn btn-success btn-sm\" onClick={() => pobierz(zdjecie.id)}>Pobierz</button>",
       "    </li>",
       "  ))}",
       "</ul>"
@@ -1277,11 +1275,10 @@
       "",
       "function dodaj(e) {",
       "  e.preventDefault();",
-      "  if (nowe.trim() === '') {",
-      "    return;",
+      "  if (nowe.trim() !== '') {",
+      "    setZadania([...zadania, { id: Date.now(), tekst: nowe }]);",
+      "    setNowe('');",
       "  }",
-      "  setZadania([...zadania, { id: Date.now(), tekst: nowe }]);",
-      "  setNowe('');",
       "}"
     ]
   },
@@ -1299,7 +1296,7 @@
       "  </div>",
       "  <button type=\"submit\" className=\"btn btn-primary mb-2\">Dodaj</button>",
       "  <ul>",
-      "    {zadania.map((z) => <li key={z.id}>{z.tekst}</li>)}",
+      "    {zadania.map((zadanie) => <li key={zadanie.id}>{zadanie.tekst}</li>)}",
       "  </ul>",
       "</form>"
     ]
@@ -1320,7 +1317,7 @@
       "]);",
       "",
       "function usun(id) {",
-      "  setOsoby(osoby.filter((o) => o.id !== id));",
+      "  setOsoby(osoby.filter((osoba) => osoba.id !== id));",
       "}"
     ]
   },
@@ -1332,10 +1329,10 @@
     "description": "remove an item from an array (filter by id) – JSX (inside return)",
     "body": [
       "<ul className=\"list-group\">",
-      "  {osoby.map((o) => (",
-      "    <li key={o.id} className=\"list-group-item d-flex justify-content-between\">",
-      "      {o.imie}",
-      "      <button type=\"button\" className=\"btn btn-danger btn-sm\" onClick={() => usun(o.id)}>Usuń</button>",
+      "  {osoby.map((osoba) => (",
+      "    <li key={osoba.id} className=\"list-group-item d-flex justify-content-between\">",
+      "      {osoba.imie}",
+      "      <button type=\"button\" className=\"btn btn-danger btn-sm\" onClick={() => usun(osoba.id)}>Usuń</button>",
       "    </li>",
       "  ))}",
       "</ul>"
@@ -1356,7 +1353,13 @@
       "]);",
       "",
       "function przelacz(id) {",
-      "  setLista(lista.map((el) => (el.id === id ? { ...el, zrobione: !el.zrobione } : el)));",
+      "  const nowa = lista.map((zadanie) => {",
+      "    if (zadanie.id === id) {",
+      "      return { ...zadanie, zrobione: !zadanie.zrobione };",
+      "    }",
+      "    return zadanie;",
+      "  });",
+      "  setLista(nowa);",
       "}"
     ]
   },
@@ -1368,9 +1371,9 @@
     "description": "toggle a boolean field of one item (done / not done) – JSX (inside return)",
     "body": [
       "<ul>",
-      "  {lista.map((el) => (",
-      "    <li key={el.id} onClick={() => przelacz(el.id)} style={{ cursor: 'pointer', textDecoration: el.zrobione ? 'line-through' : 'none' }}>",
-      "      {el.tekst}",
+      "  {lista.map((zadanie) => (",
+      "    <li key={zadanie.id} onClick={() => przelacz(zadanie.id)} className={zadanie.zrobione ? 'text-decoration-line-through' : ''}>",
+      "      {zadanie.tekst}",
       "    </li>",
       "  ))}",
       "</ul>"
@@ -1417,9 +1420,9 @@
       "const [glosy, setGlosy] = useState([0, 0, 0]);",
       "const kandydaci = ['A', 'B', 'C'];",
       "",
-      "function glosuj(i) {",
+      "function glosuj(indeks) {",
       "  const kopia = [...glosy];",
-      "  kopia[i] = kopia[i] + 1;",
+      "  kopia[indeks] = kopia[indeks] + 1;",
       "  setGlosy(kopia);",
       "}"
     ]
@@ -1432,9 +1435,9 @@
     "description": "change value at index in array of numbers (copy, change, set) – JSX (inside return)",
     "body": [
       "<div>",
-      "  {kandydaci.map((k, i) => (",
-      "    <button key={k} type=\"button\" className=\"btn btn-outline-primary me-1\" onClick={() => glosuj(i)}>",
-      "      {k}: {glosy[i]}",
+      "  {kandydaci.map((kandydat, indeks) => (",
+      "    <button key={kandydat} type=\"button\" className=\"btn btn-outline-primary me-1\" onClick={() => glosuj(indeks)}>",
+      "      {kandydat}: {glosy[indeks]}",
       "    </button>",
       "  ))}",
       "</div>"
@@ -1484,7 +1487,7 @@
       "  if (zaznaczony) {",
       "    setWybrane([...wybrane, dodatek]);",
       "  } else {",
-      "    setWybrane(wybrane.filter((d) => d !== dodatek));",
+      "    setWybrane(wybrane.filter((element) => element !== dodatek));",
       "  }",
       "}"
     ]
@@ -1497,54 +1500,19 @@
     "description": "several checkboxes -> array of selected values – JSX (inside return)",
     "body": [
       "<div>",
-      "  {dodatki.map((d) => (",
-      "    <div key={d} className=\"form-check\">",
+      "  {dodatki.map((dodatek) => (",
+      "    <div key={dodatek} className=\"form-check\">",
       "      <input",
       "        className=\"form-check-input\"",
       "        type=\"checkbox\"",
-      "        id={'dodatek-' + d}",
-      "        checked={wybrane.includes(d)}",
-      "        onChange={(e) => zmien(d, e.target.checked)}",
+      "        id={`dodatek-\\${dodatek}`}",
+      "        checked={wybrane.includes(dodatek)}",
+      "        onChange={(e) => zmien(dodatek, e.target.checked)}",
       "      />",
-      "      <label className=\"form-check-label\" htmlFor={'dodatek-' + d}>{d}</label>",
+      "      <label className=\"form-check-label\" htmlFor={`dodatek-\\${dodatek}`}>{dodatek}</label>",
       "    </div>",
       "  ))}",
       "  <p>Wybrane: {wybrane.join(', ')}</p>",
-      "</div>"
-    ]
-  },
-  "STATE-12 logic": {
-    "scope": "javascriptreact,javascript",
-    "prefix": [
-      "state12",
-      "STATE-12"
-    ],
-    "description": "object of category flags -> one handler for many switches – LOGIC (above return) | needs useState",
-    "body": [
-      "// STATE-12 object of category flags -> one handler for many switches",
-      "const [filtry, setFiltry] = useState({ 1: true, 2: true, 3: true });   // category number -> on/off",
-      "const nazwy = { 1: 'Kwiaty', 2: 'Zwierzęta', 3: 'Samochody' };",
-      "",
-      "function zmienFiltr(kat) {",
-      "  setFiltry({ ...filtry, [kat]: !filtry[kat] });",
-      "}"
-    ]
-  },
-  "STATE-12 JSX": {
-    "scope": "javascriptreact,javascript",
-    "prefix": [
-      "state12j"
-    ],
-    "description": "object of category flags -> one handler for many switches – JSX (inside return)",
-    "body": [
-      "<div>",
-      "  {Object.keys(nazwy).map((kat) => (",
-      "    <div key={kat} className=\"form-check form-switch form-check-inline\">",
-      "      <input className=\"form-check-input\" type=\"checkbox\" id={'kat' + kat} checked={filtry[kat]} onChange={() => zmienFiltr(kat)} />",
-      "      <label className=\"form-check-label\" htmlFor={'kat' + kat}>{nazwy[kat]}</label>",
-      "    </div>",
-      "  ))}",
-      "  <p>{JSON.stringify(filtry)}</p>",
       "</div>"
     ]
   },
@@ -1557,7 +1525,11 @@
     "description": "conditional: && (show or nothing) and ternary (A or B) – LOGIC (above return) | needs useState",
     "body": [
       "// VIEW-01 conditional: && (show or nothing) and ternary (A or B)",
-      "const [zalogowany, setZalogowany] = useState(false);"
+      "const [zalogowany, setZalogowany] = useState(false);",
+      "",
+      "function przelacz() {",
+      "  setZalogowany(!zalogowany);",
+      "}"
     ]
   },
   "VIEW-01 JSX": {
@@ -1568,9 +1540,9 @@
     "description": "conditional: && (show or nothing) and ternary (A or B) – JSX (inside return)",
     "body": [
       "<div>",
-      "  {zalogowany && <p className=\"text-success\">Witaj!</p>}",
-      "  <p>{zalogowany ? 'Jesteś zalogowany' : 'Zaloguj się'}</p>",
-      "  <button type=\"button\" className=\"btn btn-primary\" onClick={() => setZalogowany(!zalogowany)}>Przełącz</button>",
+      "  {zalogowany === true && <p className=\"text-success\">Witaj!</p>}   {/* show or nothing */}",
+      "  <p>{zalogowany ? 'Jesteś zalogowany' : 'Zaloguj się'}</p>         {/* A or B */}",
+      "  <button type=\"button\" className=\"btn btn-primary\" onClick={przelacz}>Przełącz</button>",
       "</div>"
     ]
   },
@@ -1615,7 +1587,16 @@
     "description": "className chosen by condition (Bootstrap text / bg colours) – LOGIC (above return) | needs useState",
     "body": [
       "// VIEW-03 className chosen by condition (Bootstrap text / bg colours)",
-      "const [liczba, setLiczba] = useState(5);"
+      "const [liczba, setLiczba] = useState(5);",
+      "",
+      "let klasa = 'p-2 text-success';          // choose the class BEFORE return",
+      "if (liczba < 0) {",
+      "  klasa = 'p-2 text-danger';",
+      "}",
+      "",
+      "function odejmij() {",
+      "  setLiczba(liczba - 3);",
+      "}"
     ]
   },
   "VIEW-03 JSX": {
@@ -1626,9 +1607,8 @@
     "description": "className chosen by condition (Bootstrap text / bg colours) – JSX (inside return)",
     "body": [
       "<div>",
-      "  <p className={liczba >= 0 ? 'text-success' : 'text-danger'}>{liczba}</p>",
-      "  <p className={`p-2 \\${liczba % 2 === 0 ? 'bg-info' : 'bg-warning'}`}>parzysta? {liczba % 2 === 0 ? 'tak' : 'nie'}</p>",
-      "  <button type=\"button\" className=\"btn btn-sm btn-secondary\" onClick={() => setLiczba(liczba - 3)}>-3</button>",
+      "  <p className={klasa}>{liczba}</p>",
+      "  <button type=\"button\" className=\"btn btn-sm btn-secondary\" onClick={odejmij}>-3</button>",
       "</div>"
     ]
   },
@@ -1706,8 +1686,8 @@
     "body": [
       "<div className=\"container\">",
       "  <div className=\"row\">",
-      "    {elementy.map((el) => (",
-      "      <div key={el} className=\"col-12 col-md-4 border p-2 text-center\">{el}</div>",
+      "    {elementy.map((element) => (",
+      "      <div key={element} className=\"col-12 col-md-4 border p-2 text-center\">{element}</div>",
       "    ))}",
       "  </div>",
       "</div>"
@@ -1719,13 +1699,11 @@
       "view07",
       "VIEW-07"
     ],
-    "description": "images: public/assets (string path) vs src/assets (import) – LOGIC (above return)",
+    "description": "images: put them in public/assets, write the path from the site root – LOGIC (above return)",
     "body": [
-      "// VIEW-07 images: public/assets (string path) vs src/assets (import)",
-      "// 1) file in egzamin/public/assets/obraz1.jpg -> path from the site root, no import:",
-      "const plik = 'obraz1.jpg';",
-      "// 2) file in egzamin/src/assets/logo.png -> import at the top of App.jsx:",
-      "//    import logo from './assets/logo.png';   then  <img src={logo} alt=\"logo\" />"
+      "// VIEW-07 images: put them in public/assets, write the path from the site root",
+      "// file egzamin/public/assets/obraz1.jpg  ->  src=\"/assets/obraz1.jpg\"  (no import)",
+      "const plik = 'obraz1.jpg';"
     ]
   },
   "VIEW-07 JSX": {
@@ -1733,12 +1711,11 @@
     "prefix": [
       "view07j"
     ],
-    "description": "images: public/assets (string path) vs src/assets (import) – JSX (inside return)",
+    "description": "images: put them in public/assets, write the path from the site root – JSX (inside return)",
     "body": [
       "<div>",
-      "  <img src=\"/assets/obraz1.jpg\" alt=\"Mak\" className=\"rounded\" width=\"100\" style={{ margin: 5 }} />",
-      "  <img src={'/assets/' + plik} alt=\"ten sam z zmiennej\" className=\"rounded\" width=\"100\" style={{ margin: 5 }} />",
-      "  <img src={`/assets/\\${plik}`} alt=\"template string\" className=\"rounded\" width=\"100\" style={{ margin: 5 }} />",
+      "  <img src=\"/assets/obraz1.jpg\" alt=\"Mak\" className=\"rounded m-1\" width=\"100\" />",
+      "  <img src={`/assets/\\${plik}`} alt=\"Mak z zmiennej\" className=\"rounded m-1\" width=\"100\" />",
       "</div>"
     ]
   },
@@ -1751,7 +1728,15 @@
     "description": "image chosen from state (e.g. dice kosc1..6.png) – LOGIC (above return) | needs useState",
     "body": [
       "// VIEW-08 image chosen from state (e.g. dice kosc1..6.png)",
-      "const [oczka, setOczka] = useState(1);"
+      "const [oczka, setOczka] = useState(1);",
+      "",
+      "function nastepna() {",
+      "  if (oczka === 6) {",
+      "    setOczka(1);",
+      "  } else {",
+      "    setOczka(oczka + 1);",
+      "  }",
+      "}"
     ]
   },
   "VIEW-08 JSX": {
@@ -1762,8 +1747,8 @@
     "description": "image chosen from state (e.g. dice kosc1..6.png) – JSX (inside return)",
     "body": [
       "<div>",
-      "  <img src={`/assets/kosc\\${oczka}.png`} alt={'kostka ' + oczka} width=\"60\" />",
-      "  <button type=\"button\" className=\"btn btn-primary ms-2\" onClick={() => setOczka((oczka % 6) + 1)}>Następna</button>",
+      "  <img src={`/assets/kosc\\${oczka}.png`} alt={`kostka \\${oczka}`} width=\"60\" />",
+      "  <button type=\"button\" className=\"btn btn-primary ms-2\" onClick={nastepna}>Następna</button>",
       "</div>"
     ]
   },
@@ -1824,7 +1809,11 @@
     "description": "show / hide with hidden attribute or d-none (element stays in DOM) – LOGIC (above return) | needs useState",
     "body": [
       "// VIEW-11 show / hide with hidden attribute or d-none (element stays in DOM)",
-      "const [ukryty, setUkryty] = useState(false);"
+      "const [ukryty, setUkryty] = useState(false);",
+      "",
+      "function przelacz() {",
+      "  setUkryty(!ukryty);",
+      "}"
     ]
   },
   "VIEW-11 JSX": {
@@ -1837,7 +1826,7 @@
       "<div>",
       "  <p className={ukryty ? 'd-none' : ''}>Ukrywany przez d-none</p>",
       "  <p hidden={ukryty}>Ukrywany przez hidden</p>",
-      "  <button type=\"button\" className=\"btn btn-secondary\" onClick={() => setUkryty(!ukryty)}>Przełącz</button>",
+      "  <button type=\"button\" className=\"btn btn-secondary\" onClick={przelacz}>Przełącz</button>",
       "</div>"
     ]
   },
@@ -1865,7 +1854,13 @@
     "description": "progress bar from a number (width in %) – LOGIC (above return) | needs useState",
     "body": [
       "// VIEW-13 progress bar from a number (width in %)",
-      "const [procent, setProcent] = useState(40);"
+      "const [procent, setProcent] = useState(40);",
+      "",
+      "function dodaj() {",
+      "  if (procent < 100) {",
+      "    setProcent(procent + 10);",
+      "  }",
+      "}"
     ]
   },
   "VIEW-13 JSX": {
@@ -1877,9 +1872,9 @@
     "body": [
       "<div>",
       "  <div className=\"progress mb-2\">",
-      "    <div className=\"progress-bar\" style={{ width: procent + '%' }}>{procent}%</div>",
+      "    <div className=\"progress-bar\" style={{ width: `\\${procent}%` }}>{procent}%</div>",
       "  </div>",
-      "  <button type=\"button\" className=\"btn btn-sm btn-primary\" onClick={() => setProcent(Math.min(100, procent + 10))}>+10%</button>",
+      "  <button type=\"button\" className=\"btn btn-sm btn-primary\" onClick={dodaj}>+10%</button>",
       "</div>"
     ]
   },
@@ -1892,11 +1887,8 @@
     "description": "run once at start (empty deps []) – LOGIC (above return) | needs useEffect",
     "body": [
       "// EFF-01 run once at start (empty deps [])",
-      "const [start, setStart] = useState('');",
-      "",
       "useEffect(() => {",
-      "  setStart(new Date().toLocaleTimeString());",
-      "  console.log('komponent uruchomiony');",
+      "  console.log('aplikacja uruchomiona');",
       "}, []);"
     ]
   },
@@ -1907,7 +1899,7 @@
     ],
     "description": "run once at start (empty deps []) – JSX (inside return)",
     "body": [
-      "<p>Start o: {start}</p>"
+      "<p>Zobacz konsolę (F12): komunikat pojawia się raz, przy starcie.</p>"
     ]
   },
   "EFF-02 logic": {
@@ -1920,6 +1912,10 @@
     "body": [
       "// EFF-02 run when a value changes (deps [x]) - e.g. log every change",
       "const [licznik, setLicznik] = useState(0);",
+      "",
+      "function kliknij() {",
+      "  setLicznik(licznik + 1);",
+      "}",
       "",
       "useEffect(() => {",
       "  console.log(`Kliknięto \\${licznik} razy`);",
@@ -1935,7 +1931,7 @@
     ],
     "description": "run when a value changes (deps [x]) - e.g. log every change – JSX (inside return)",
     "body": [
-      "<button type=\"button\" className=\"btn btn-primary\" onClick={() => setLicznik(licznik + 1)}>Kliknij ({licznik})</button>"
+      "<button type=\"button\" className=\"btn btn-primary\" onClick={kliknij}>Kliknij ({licznik})</button>"
     ]
   },
   "EFF-03 logic": {
@@ -1950,8 +1946,10 @@
       "const [czas, setCzas] = useState(new Date());",
       "",
       "useEffect(() => {",
-      "  const id = setInterval(() => setCzas(new Date()), 1000);",
-      "  return () => clearInterval(id);",
+      "  const id = setInterval(() => {",
+      "    setCzas(new Date());",
+      "  }, 1000);",
+      "  return () => clearInterval(id);   // stop the timer, or you get 2, 3, 4 timers",
       "}, []);"
     ]
   },
@@ -1981,9 +1979,24 @@
       "  if (!dziala || sekundy === 0) {",
       "    return;                        // stopped, or finished at 0",
       "  }",
-      "  const id = setTimeout(() => setSekundy(sekundy - 1), 1000);",
+      "  const id = setTimeout(() => {",
+      "    setSekundy(sekundy - 1);",
+      "  }, 1000);",
       "  return () => clearTimeout(id);",
-      "}, [dziala, sekundy]);             // runs again after every tick"
+      "}, [dziala, sekundy]);             // runs again after every tick",
+      "",
+      "function start() {",
+      "  setDziala(true);",
+      "}",
+      "",
+      "function stop() {",
+      "  setDziala(false);",
+      "}",
+      "",
+      "function reset() {",
+      "  setDziala(false);",
+      "  setSekundy(10);",
+      "}"
     ]
   },
   "EFF-04 JSX": {
@@ -1996,9 +2009,9 @@
       "<div>",
       "  <h4>{sekundy} s</h4>",
       "  {sekundy === 0 && <p className=\"text-danger\">Koniec czasu!</p>}",
-      "  <button type=\"button\" className=\"btn btn-success me-1\" onClick={() => setDziala(true)}>Start</button>",
-      "  <button type=\"button\" className=\"btn btn-warning me-1\" onClick={() => setDziala(false)}>Stop</button>",
-      "  <button type=\"button\" className=\"btn btn-secondary\" onClick={() => { setDziala(false); setSekundy(10); }}>Reset</button>",
+      "  <button type=\"button\" className=\"btn btn-success me-1\" onClick={start}>Start</button>",
+      "  <button type=\"button\" className=\"btn btn-warning me-1\" onClick={stop}>Stop</button>",
+      "  <button type=\"button\" className=\"btn btn-secondary\" onClick={reset}>Reset</button>",
       "</div>"
     ]
   },
@@ -2017,9 +2030,15 @@
       "  if (komunikat === '') {",
       "    return;",
       "  }",
-      "  const id = setTimeout(() => setKomunikat(''), 2000);",
+      "  const id = setTimeout(() => {",
+      "    setKomunikat('');",
+      "  }, 2000);",
       "  return () => clearTimeout(id);",
-      "}, [komunikat]);"
+      "}, [komunikat]);",
+      "",
+      "function zapisz() {",
+      "  setKomunikat('Zapisano!');",
+      "}"
     ]
   },
   "EFF-05 JSX": {
@@ -2030,8 +2049,8 @@
     "description": "setTimeout: message that disappears after 2 s – JSX (inside return)",
     "body": [
       "<div>",
-      "  <button type=\"button\" className=\"btn btn-primary\" onClick={() => setKomunikat('Zapisano!')}>Zapisz</button>",
-      "  {komunikat && <div className=\"alert alert-success mt-2\">{komunikat}</div>}",
+      "  <button type=\"button\" className=\"btn btn-primary\" onClick={zapisz}>Zapisz</button>",
+      "  {komunikat !== '' && <div className=\"alert alert-success mt-2\">{komunikat}</div>}",
       "</div>"
     ]
   },
@@ -2041,10 +2060,10 @@
       "eff06",
       "EFF-06"
     ],
-    "description": "localStorage: load at start (lazy init) + save on change – LOGIC (above return) | needs useState, useEffect",
+    "description": "localStorage: load at start + save on change – LOGIC (above return) | needs useState, useEffect",
     "body": [
-      "// EFF-06 localStorage: load at start (lazy init) + save on change",
-      "const [notatka, setNotatka] = useState(() => localStorage.getItem('notatka') || '');",
+      "// EFF-06 localStorage: load at start + save on change",
+      "const [notatka, setNotatka] = useState(localStorage.getItem('notatka') || '');",
       "",
       "useEffect(() => {",
       "  localStorage.setItem('notatka', notatka);",
@@ -2056,7 +2075,7 @@
     "prefix": [
       "eff06j"
     ],
-    "description": "localStorage: load at start (lazy init) + save on change – JSX (inside return)",
+    "description": "localStorage: load at start + save on change – JSX (inside return)",
     "body": [
       "<div className=\"form-group\">",
       "  <label htmlFor=\"notatka\">Notatka (zostaje po F5):</label>",
@@ -2073,11 +2092,19 @@
     "description": "localStorage with an array (JSON.stringify / JSON.parse) – LOGIC (above return) | needs useState, useEffect",
     "body": [
       "// EFF-07 localStorage with an array (JSON.stringify / JSON.parse)",
-      "const [lista, setLista] = useState(() => JSON.parse(localStorage.getItem('lista') || '[]'));",
+      "const [lista, setLista] = useState(JSON.parse(localStorage.getItem('lista') || '[]'));",
       "",
       "useEffect(() => {",
       "  localStorage.setItem('lista', JSON.stringify(lista));",
-      "}, [lista]);"
+      "}, [lista]);",
+      "",
+      "function dodaj() {",
+      "  setLista([...lista, lista.length + 1]);",
+      "}",
+      "",
+      "function wyczysc() {",
+      "  setLista([]);",
+      "}"
     ]
   },
   "EFF-07 JSX": {
@@ -2088,8 +2115,8 @@
     "description": "localStorage with an array (JSON.stringify / JSON.parse) – JSX (inside return)",
     "body": [
       "<div>",
-      "  <button type=\"button\" className=\"btn btn-primary me-1\" onClick={() => setLista([...lista, lista.length + 1])}>Dodaj</button>",
-      "  <button type=\"button\" className=\"btn btn-secondary\" onClick={() => setLista([])}>Wyczyść</button>",
+      "  <button type=\"button\" className=\"btn btn-primary me-1\" onClick={dodaj}>Dodaj</button>",
+      "  <button type=\"button\" className=\"btn btn-secondary\" onClick={wyczysc}>Wyczyść</button>",
       "  <p>{lista.join(', ')}</p>",
       "</div>"
     ]
@@ -2104,18 +2131,11 @@
     "body": [
       "// EFF-08 fetch a JSON file from public/ at start (e.g. public/dane.json)",
       "const [dane, setDane] = useState(null);",
-      "const [blad, setBlad] = useState('');",
       "",
       "useEffect(() => {",
       "  fetch('/dane.json')                       // file must be in egzamin/public/dane.json",
-      "    .then((res) => {",
-      "      if (!res.ok) {",
-      "        throw new Error('HTTP ' + res.status);",
-      "      }",
-      "      return res.json();",
-      "    })",
-      "    .then((json) => setDane(json))",
-      "    .catch((err) => setBlad('Nie udało się wczytać: ' + err.message));",
+      "    .then((odpowiedz) => odpowiedz.json())",
+      "    .then((json) => setDane(json));",
       "}, []);",
       "",
       "// no early \"return\" here: pasted into App it would replace the WHOLE page"
@@ -2129,8 +2149,7 @@
     "description": "fetch a JSON file from public/ at start (e.g. public/dane.json) – JSX (inside return)",
     "body": [
       "<div>",
-      "  {blad !== '' && <p className=\"text-danger small\">{blad}</p>}",
-      "  {blad === '' && dane === null && <p>Wczytywanie...</p>}",
+      "  {dane === null && <p>Wczytywanie...</p>}",
       "  {dane !== null && <pre>{JSON.stringify(dane, null, 2)}</pre>}",
       "</div>"
     ]
@@ -2212,7 +2231,9 @@
       "  const kopia = [...tablica];",
       "  for (let i = kopia.length - 1; i > 0; i--) {",
       "    const j = Math.floor(Math.random() * (i + 1));",
-      "    [kopia[i], kopia[j]] = [kopia[j], kopia[i]];",
+      "    const pomocnicza = kopia[i];",
+      "    kopia[i] = kopia[j];",
+      "    kopia[j] = pomocnicza;",
       "  }",
       "  return kopia;",
       "}"
@@ -2246,7 +2267,7 @@
     ],
     "description": "password generator (letters, digits, special chars) (26.06 topic) (06_js_helpers.jsx)",
     "body": [
-      "function generujHaslo(dlugosc, zCyframi, zeZnakami) {",
+      "function wygenerujHaslo(dlugosc, zCyframi, zeZnakami) {",
       "  let znaki = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';",
       "  if (zCyframi) {",
       "    znaki += '0123456789';",
@@ -2287,8 +2308,8 @@
       "  if (tekst.trim() === '') {",
       "    return false;",
       "  }",
-      "  const n = Number(tekst);",
-      "  return Number.isInteger(n) && n >= min && n <= max;",
+      "  const liczba = Number(tekst);",
+      "  return Number.isInteger(liczba) && liczba >= min && liczba <= max;",
       "}"
     ]
   },
@@ -2301,12 +2322,14 @@
     "description": "string basics: trim, case, includes, split, join, replace, slice, padStart (06_js_helpers.jsx)",
     "body": [
       "function inicjaly(imieNazwisko) {",
-      "  return imieNazwisko",
-      "    .trim()",
-      "    .split(' ')",
-      "    .filter((s) => s !== '')",
-      "    .map((s) => s[0].toUpperCase())",
-      "    .join('.');",
+      "  const slowa = imieNazwisko.trim().split(' ');",
+      "  let wynik = '';",
+      "  for (const slowo of slowa) {",
+      "    if (slowo !== '') {",
+      "      wynik += slowo[0].toUpperCase() + '.';",
+      "    }",
+      "  }",
+      "  return wynik;",
       "}"
     ]
   },
@@ -2355,7 +2378,7 @@
       "      wielkie++;",
       "    }",
       "  }",
-      "  return { samogloski, cyfry, wielkie };",
+      "  return { samogloski: samogloski, cyfry: cyfry, wielkie: wielkie };",
       "}"
     ]
   },
@@ -2365,22 +2388,41 @@
       "js11",
       "JS-11"
     ],
-    "description": "simple validators: email, password strength, postal code, PESEL length (06_js_helpers.jsx)",
+    "description": "simple validators: email, password strength, postal code, PESEL (loops, no regex) (06_js_helpers.jsx)",
     "body": [
       "function poprawnyEmail(email) {",
-      "  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+\\$/.test(email);",
+      "  return email.includes('@') && email.includes('.');",
+      "}",
+      "",
+      "function sameCyfry(tekst) {",
+      "  for (const znak of tekst) {",
+      "    if (znak < '0' || znak > '9') {",
+      "      return false;",
+      "    }",
+      "  }",
+      "  return tekst.length > 0;",
       "}",
       "",
       "function silneHaslo(haslo) {",
-      "  return haslo.length >= 8 && /[A-Z]/.test(haslo) && /[a-z]/.test(haslo) && /[0-9]/.test(haslo);",
+      "  let wielka = false;",
+      "  let cyfra = false;",
+      "  for (const znak of haslo) {",
+      "    if (znak >= 'A' && znak <= 'Z') {",
+      "      wielka = true;",
+      "    }",
+      "    if (znak >= '0' && znak <= '9') {",
+      "      cyfra = true;",
+      "    }",
+      "  }",
+      "  return haslo.length >= 8 && wielka && cyfra;",
       "}",
       "",
-      "function poprawnyKodPocztowy(kod) {",
-      "  return /^\\d{2}-\\d{3}\\$/.test(kod);",
+      "function poprawnyKodPocztowy(kod) {          // 12-345",
+      "  return kod.length === 6 && kod[2] === '-' && sameCyfry(kod.slice(0, 2)) && sameCyfry(kod.slice(3));",
       "}",
       "",
       "function poprawnyPeselFormat(pesel) {",
-      "  return /^\\d{11}\\$/.test(pesel);",
+      "  return pesel.length === 11 && sameCyfry(pesel);",
       "}"
     ]
   },
@@ -2416,8 +2458,11 @@
     "body": [
       "function policzWystapienia(tablica) {",
       "  const wynik = {};",
-      "  for (const el of tablica) {",
-      "    wynik[el] = (wynik[el] || 0) + 1;",
+      "  for (const element of tablica) {",
+      "    if (wynik[element] === undefined) {",
+      "      wynik[element] = 0;",
+      "    }",
+      "    wynik[element] = wynik[element] + 1;",
       "  }",
       "  return wynik;",
       "}"
@@ -2572,26 +2617,20 @@
     "prefix": [
       "inf04app"
     ],
-    "description": "Whole App.jsx: imports, one component, form with onSubmit",
+    "description": "Whole App.jsx: imports, one component, empty slots for the components",
     "body": [
       "import { useState } from 'react';",
       "import 'bootstrap/dist/css/bootstrap.css';",
       "import './App.css';",
       "",
       "function App() {",
-      "  const [${1:pole}, set${1/(.*)/${1:/capitalize}/}] = useState('');",
-      "",
-      "  function ${2:zapisz}(e) {",
-      "    e.preventDefault();",
-      "    console.log($1);",
-      "  }",
+      "  // components: paste the LOGIC part here (state + functions)",
+      "  $0",
       "",
       "  return (",
       "    <div className=\"container\">",
-      "      <h1>${3:Tytuł}</h1>",
-      "      <form onSubmit={$2}>",
-      "        $0",
-      "      </form>",
+      "      <h1>${1:Tytuł}</h1>",
+      "      {/* components: paste the JSX part here */}",
       "    </div>",
       "  );",
       "}",

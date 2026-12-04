@@ -28,7 +28,7 @@ foreach ($f in @($Konsola, $Web, $Dokumentacja)) {
 }
 
 # project files
-Copy-Item -Recurse (Join-Path $repo '3_EXAM_TEMPLATE\egzamin') $projektDir
+Copy-Item -Recurse (Join-Path $repo '0_EXAM_TEMPLATE\egzamin') $projektDir
 
 # VS Code snippets (form03, state04, ...) work only inside the opened folder -> copy them in
 $snip = Join-Path $repo '.vscode\inf04_react.code-snippets'

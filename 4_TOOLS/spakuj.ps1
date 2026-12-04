@@ -46,7 +46,7 @@ if ($zipOk) {
 }
 
 # 2) copy the modified source files out of the project (compared with the clean template)
-$szablon = Join-Path $repo '3_EXAM_TEMPLATE\egzamin'
+$szablon = Join-Path $repo '0_EXAM_TEMPLATE\egzamin'
 $pliki = @(Get-ChildItem -Recurse -File (Join-Path $projektDir 'src')) + @(Get-Item (Join-Path $projektDir 'index.html'))
 foreach ($plik in $pliki) {
     $wzgledna = $plik.FullName.Substring((Get-Item $projektDir).FullName.Length + 1)

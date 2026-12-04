@@ -1,15 +1,15 @@
 # INF.04 – React (web app) tasks: full requirements
 
 Every web task that has appeared in official INF.04 exams so far, taken from the CKE sheets and their official
-grading keys (`5_ARKUSZE/klucze/`). Exact strings to type are in **"quotes"**; keep the Polish characters.
-Sheets: `5_ARKUSZE/`. Keys: `5_ARKUSZE/klucze/` (`_zo` = "zasady oceniania"). Materials: `5_ARKUSZE/materialy/`.
+grading keys (`grading_key_…` in each task folder). Exact strings to type are in **"quotes"**; keep the Polish characters.
+Each task folder in `1_EXAM_TASKS/` holds its sheet (`exam_sheet_…`), grading key (`grading_key_…`, "zasady oceniania") and materials.
 
 | # | Exam code | Task | Sheet | Key |
 |---|---|---|---|---|
-| 1 | INF.04-02-22.06-SG | Zapisy na kursy (form + list + console) | `5_ARKUSZE/inf_04_2022_06_02_SG_kolor.pdf` | `5_ARKUSZE/klucze/INF_04_2022_06_02_SG_zo.xlsx` |
-| 2 | INF.04-03-23.06-SG (and INF.04-01-23.06-SD, identical web part) | Formularz filmu (form + select + console) | `5_ARKUSZE/inf_04_2023_06_03_SG_kolor.pdf`, `5_ARKUSZE/inf_04_2023_06_01_SD.pdf` | `5_ARKUSZE/klucze/INF_04_2023_06_03_SG_zo.xlsx` |
-| 3 | INF.04-01-25.01-SG | Kategorie zdjęć (gallery, switches, counters) | `5_ARKUSZE/inf_04_2025_01_01_SG.pdf` | `5_ARKUSZE/klucze/inf_04_2025_01_01_SG_zo.pdf` |
-| 4 | INF.04-01-26.06-SG | Menedżer haseł (form, checkbox→disabled, summary) | `5_ARKUSZE/inf_04_2026_06_01_SG.pdf` | `5_ARKUSZE/klucze/INF_04_2026_06_01_SG_zo.pdf` |
+| 1 | INF.04-02-22.06-SG | Zapisy na kursy (form + list + console) | see the task folder | see the task folder |
+| 2 | INF.04-03-23.06-SG (and INF.04-01-23.06-SD, identical web part) | Formularz filmu (form + select + console) | see the task folder, see the task folder | see the task folder |
+| 3 | INF.04-01-25.01-SG | Kategorie zdjęć (gallery, switches, counters) | see the task folder | see the task folder |
+| 4 | INF.04-01-26.06-SG | Menedżer haseł (form, checkbox→disabled, summary) | see the task folder | see the task folder |
 
 The 2025-01 sheet was a 404 on praktycznyegzamin.pl. It was taken from the TEB Wrocław solutions repo
 (github.com/Technikum-TEB-Edukacja-we-Wroclawiu/INF.04-rozwiazania, `_arkusze/2025-01/`), along with all four keys.
@@ -285,13 +285,13 @@ web1…:
 ## Practice tasks (mobile/desktop sheets rewritten as React web apps)
 
 These are NOT official web tasks. They are mobile (Android) or desktop sheets solved in React, to train the
-patterns a future web task might use. Each folder in `1_READY_APPS/` has a README with the spec and checks.
+patterns a future web task might use. Each folder in `1_EXAM_TASKS/` has a README with the spec and checks.
 
 | Folder | Source sheet | Patterns trained |
 |---|---|---|
-| `05_rejestracja_konta_PRACTICE` | INF.04-01-21.06 / 22.01 (mobile) | validation, one message area with 3 texts |
-| `06_wizyta_weterynarz_PRACTICE` | INF.04-02-24.01 (mobile) | select changes slider max, range, time input, summary joined with ", " |
-| `07_nadaj_przesylke_PRACTICE` | INF.04-01-23.06 (desktop) | radio + button swaps image/price, postal-code validation |
-| `08_gra_w_kosci_PRACTICE` | INF.04-01-26.01 (mobile) | array of objects in state, random, click image toggles flag, loop sum |
-| `09_quiz_PRACTICE` | INF.04-02-26.01 (mobile) | question array, index in state, radio cleared, wrap-around, score |
-| `10_notatki_PRACTICE` | INF.04-02-26.06 (mobile) | list from state array, form appends a new object |
+| `01_register_account` | INF.04-01-21.06 / 22.01 (mobile) | validation, one message area with 3 texts |
+| `02_vet_visit` | INF.04-02-24.01 (mobile) | select changes slider max, range, time input, summary joined with ", " |
+| `03_parcel_postal_code` | INF.04-01-23.06 (desktop) | radio + button swaps image/price, postal-code validation |
+| `04_dice_game` | INF.04-01-26.01 (mobile) | array of objects in state, random, click image toggles flag, loop sum |
+| `05_quiz` | INF.04-02-26.01 (mobile) | question array, index in state, radio cleared, wrap-around, score |
+| `06_notes` | INF.04-02-26.06 (mobile) | list from state array, form appends a new object |

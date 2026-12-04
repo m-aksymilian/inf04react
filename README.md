@@ -1,35 +1,48 @@
-# INF.04 React toolbox
+# INF.04 React toolbox + playbook
 
-The web (React) part of my INF.04 toolbox (siblings: `C--` for the console part, `inf04-desktop` for C# WinForms). It is made for **finding a piece of code fast** while writing the exam task.
+The web (React) part of my INF.04 toolbox (siblings: `C--` console, `inf04-desktop` WinForms, `inf04-mobile` Android).
+**Every official INF.04 web task 2022–2026 is solved** (4 tasks), plus 6 practice apps and **85 paste-ready components**. Everything is tested by `npm test`.
 
 ## What do you need? → go here
 
 | I need… | Open |
 |---|---|
-| **a task like one from a past exam**, fully solved | [1_READY_APPS](1_READY_APPS/README.md): 4 official web tasks + 6 practice apps, one line each |
-| **one piece of code** (select, switch, +1 in an array, filter, timer…) | [2_BUILDING_BLOCKS](2_BUILDING_BLOCKS/README.md): 87 blocks, or the [task phrase → block](#task-phrase--block) table below |
-| to **see a block or an app running** + copy it with one click | `npm run dev` → the viewer; search by ID, English word or **Polish phrase** ("lista rozwijana", "suwak") |
-| to **start the exam** (folders + a ready React project, offline) | [4_TOOLS](4_TOOLS/README.md) → `nowy-projekt.bat <numer>` |
+| **useState / useEffect / useRef** explained, with the patterns to paste | [3_COMPONENTS/00_HOOKS_PLAYBOOK.md](3_COMPONENTS/00_HOOKS_PLAYBOOK.md) |
+| **the steps for exam day** | [Exam day – steps](#exam-day--steps) below |
+| **the exact task from a past exam** | [1_EXAM_TASKS](1_EXAM_TASKS/README.md): one folder per task with `App.jsx`, sheet, grading key, materials and README |
+| **a bigger app like a likely task** (form + validation, quiz, dice, notes…) | [2_PRACTICE](2_PRACTICE/README.md): 6 apps |
+| **one piece of code** (select, switch, +1 in an array, filter, timer…) | [3_COMPONENTS](3_COMPONENTS/README.md): 85 components, or the [task phrase → block](#task-phrase--block) table below |
+| to **see a component or an app running** + copy it with one click | `npm run dev` → the viewer; search by ID, English word or **Polish phrase** ("lista rozwijana", "suwak") |
+| to **start the exam** (folders + a ready React project, offline) | [4_TOOLS](4_TOOLS/README.md) → `nowy-projekt.bat <numer>` (it copies [0_EXAM_TEMPLATE](0_EXAM_TEMPLATE/README.md)) |
 | to **hand in** (web.zip without node_modules, sources outside) | [4_TOOLS](4_TOOLS/README.md) → `spakuj.bat <folder>` |
-| the **exact requirements / grading key** of a past task | [react-tasks.md](react-tasks.md) (text), [5_ARKUSZE](5_ARKUSZE/README.md) (PDFs, keys, materials) |
 | what the grader **always** checks, common mistakes | [Grader checklist](#grader-checklist-from-every-key) and [Pitfalls](#pitfalls) below |
 
-**Folders** (numbered in the order you use them):
-- `1_READY_APPS`: solved tasks.
-- `2_BUILDING_BLOCKS`: pieces of code.
-- `3_EXAM_TEMPLATE`: empty project; the tool copies it for you.
-- `4_TOOLS`: setup and packing scripts.
-- `5_ARKUSZE`: sheets and keys.
-- `9_VIEWER_AND_TESTS`: the viewer app and the toolbox's own tests; ignore at the exam.
+| Folder | What's inside |
+|---|---|
+| [0_EXAM_TEMPLATE](0_EXAM_TEMPLATE/README.md) | empty Vite + React + Bootstrap project; `nowy-projekt` copies it for you |
+| [1_EXAM_TASKS](1_EXAM_TASKS/README.md) | the 4 official web tasks: `App.jsx` + sheet(s) + key + materials + README |
+| [2_PRACTICE](2_PRACTICE/README.md) | 6 practice apps (the mobile/desktop tasks done in React) |
+| [3_COMPONENTS](3_COMPONENTS/README.md) | **the hooks playbook + 85 components**, each split into "logic" (above `return`) and "JSX" (inside `return`) |
+| [4_TOOLS](4_TOOLS/README.md) | start-the-exam and packing scripts, VS Code snippets |
+| [9_VIEWER_AND_TESTS](9_VIEWER_AND_TESTS/README.md) | the viewer app and the toolbox's own tests; ignore at the exam |
 
 `package.json` and `node_modules` stay in the root because the viewer and `nowy-projekt` use them.
 
+## Past web tasks
+
+| Sheet | Task | Folder |
+|---|---|---|
+| 02-22.06-SG | Zapisy na kursy: lista z tablicy + liczba kursów, formularz → `console.log` | [list_courses_signup__2022-06_task2](1_EXAM_TASKS/list_courses_signup__2022-06_task2/README.md) |
+| 03-23.06-SG (= 01-23.06-SD) | Formularz filmu: pole + lista rozwijana → `console.log`, reguła CSS w pliku | [form_movie_select__2023-06_task3](1_EXAM_TASKS/form_movie_select__2023-06_task3/README.md) |
+| 01-25.01-SG | Kategorie zdjęć: karty z tablicy obiektów, przełączniki filtrują, „Pobierz” +1 | [list_gallery_filter_downloads__2025-01_task1](1_EXAM_TASKS/list_gallery_filter_downloads__2025-01_task1/README.md) |
+| 01-26.06-SG | Menedżer haseł: checkbox wyłącza pole hasła, podsumowanie po zatwierdzeniu | [form_password_manager__2026-06_task1](1_EXAM_TASKS/form_password_manager__2026-06_task1/README.md) |
+
 ## Toolbox commands (in this folder)
 ```
-npm run dev      # viewer: run any ready app (?app=...), every block live with Copy logic / Copy JSX buttons,
+npm run dev      # viewer: run any exam task or practice app (?app=...), every block live with Copy logic / Copy JSX buttons,
                  # search by ID, English word or Polish task phrase ("lista rozwijana", "suwak"...)
 npm test         # app tests (grading-key checks) + every block renders and compiles
-node 4_TOOLS/gen-snippets.mjs   # after editing blocks: rebuilds .vscode snippets + 2_BUILDING_BLOCKS/README.md
+node 4_TOOLS/gen-snippets.mjs   # after editing blocks: rebuilds .vscode snippets + 3_COMPONENTS/README.md
 ```
 On a new PC: run `npm install`, then `npm --prefix 9_VIEWER_AND_TESTS/tests install --legacy-peer-deps` (the tests use React from the root).
 
@@ -46,7 +59,7 @@ On a new PC: run `npm install`, then `npm --prefix 9_VIEWER_AND_TESTS/tests inst
    ```
    If the toolbox is not on the exam PC, use `npm create vite@latest egzamin -- --template react`, then `npm i bootstrap` (needs internet).
 3. **Materials**: images go in `public/assets/` → `src="/assets/obraz1.jpg"`. Copy data from `dane.txt` straight into the array (JS-15).
-4. **Write `App.jsx`**. Start from the closest ready app or from `inf04app`, then add blocks. Keep **one component**. Each block comes in two parts:
+4. **Write `App.jsx`**. Start from the closest exam task or practice app (or from `inf04app`), then add components. Hooks: [00_HOOKS_PLAYBOOK](3_COMPONENTS/00_HOOKS_PLAYBOOK.md). Keep **one component**. Each block comes in two parts:
    - `form03` + Tab **above** App's `return` → state + functions
    - `form03j` + Tab **inside** App's `return` → JSX
    - The viewer has the same split as the "Copy logic" / "Copy JSX" buttons.
@@ -118,7 +131,7 @@ git log                           (screenshot it if asked)
 | "lista rozwijana", "select", "opcje o wartościach" | FORM-03, FORM-04 |
 | "pole wyboru / checkbox zaznaczone domyślnie" | FORM-05 |
 | "pole … nieaktywne, gdy zaznaczone" (`disabled`) | FORM-06 |
-| "przełączniki", "switch", "kategorie" | FORM-07, STATE-12 |
+| "przełączniki", "switch", "kategorie" | FORM-07 |
 | "przyciski opcji", "radio", "jedna z" | FORM-08, FORM-09 |
 | "pole tekstowe wielowierszowe" | FORM-10 |
 | "po kliknięciu wyświetl pod formularzem" | FORM-12, VIEW-01 |

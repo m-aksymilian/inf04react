@@ -1,13 +1,13 @@
-// Smoke test of 2_BUILDING_BLOCKS: every block parses, has a demo component, and renders without errors.
+// Smoke test of 3_COMPONENTS: every block parses, has a demo component, and renders without errors.
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render } from '@testing-library/react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseBlocks } from '../viewer/parseBlocks.js';
 
-const dir = path.resolve(__dirname, '../../2_BUILDING_BLOCKS');
+const dir = path.resolve(__dirname, '../../3_COMPONENTS');
 const files = fs.readdirSync(dir).filter((f) => f.endsWith('.jsx')).sort();
-const modules = import.meta.glob('../../2_BUILDING_BLOCKS/*.jsx', { eager: true });
+const modules = import.meta.glob('../../3_COMPONENTS/*.jsx', { eager: true });
 
 beforeAll(() => {
   vi.spyOn(console, 'log').mockImplementation(() => {});
@@ -45,7 +45,7 @@ it('no direct DOM APIs in code lines (comments may warn about them)', () => {
 for (const file of files) {
   const source = fs.readFileSync(path.join(dir, file), 'utf8');
   const blocks = parseBlocks(source);
-  const mod = modules[`../../2_BUILDING_BLOCKS/${file}`];
+  const mod = modules[`../../3_COMPONENTS/${file}`];
 
   describe(file, () => {
     it('has blocks, no DOM queries, no class=/for=', () => {
